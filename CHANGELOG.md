@@ -9,7 +9,7 @@
   실제로 서 있는 동안 1920×1080 가상 화면을 띄워 덮개를 닫아도 창이 살아 있고 스크린샷이 된다. 이등병은 4안 야투경을 쓴다.
   화면 잠자기 방지(`PreventUserIdleDisplaySleep`)를 함께 잡고, 근무 종료·전투휴식·앱 종료 때 바로 내린다 (앱이 죽어도 macOS 가
   거둔다). macOS 비공개 기능(`CGVirtualDisplay`)을 런타임에 찾아 쓰므로 다음 macOS 에서 안 될 수 있고, 없으면 메뉴가 비활성,
-  만들지 못하면 근무일지에 한 줄 남기고 근무는 계속한다. 기본 꺼짐, 언제든 끌 수 있다. 새 공개 설정 키 `nightVision`
+  만들지 못하면 근무일지에 한 줄 남기고 그 앱 세션 동안 메뉴가 비활성이 되며 근무는 계속한다. 기본 꺼짐, 언제든 끌 수 있다. 새 공개 설정 키 `nightVision`
   ([docs/compatibility.md](docs/compatibility.md), 검증 절차 [docs/night-vision-verification.md](docs/night-vision-verification.md))
 - 릴리스: 공증을 두 단계로 나눴다. 태그를 올리면(1단계) 빌드·Developer ID 서명·공증 제출까지만 하고, 제출한 바로 그 zip 과 제출 id,
   리눅스 패키지를 artifact 로 90일 보관하며 아무것도 게시하지 않는다. Apple 이 Accepted 한 뒤 `gh workflow run release.yml --ref main

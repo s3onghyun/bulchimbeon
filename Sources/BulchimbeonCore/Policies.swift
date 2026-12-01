@@ -339,10 +339,4 @@ public enum NightVisionPolicy {
     public static func pose(_ pose: Sprites.Pose, active: Bool) -> Sprites.Pose {
         active && pose == .duty ? .nightVision : pose
     }
-
-    /// 가상 화면을 띄운 근무가 실제로 지키는 것 (`DutyMode.effect` 대신)
-    public static func effect(_ lang: L10n.Language = L10n.language) -> String {
-        L10n.t("덮개 닫아도 맥 깨어 있음 · 🥽 가상 화면 유지", "Mac stays awake with the lid closed · 🥽 virtual screen kept on",
-               "合盖也保持 Mac 唤醒 · 🥽 保留虚拟屏幕", lang)
-    }
 }

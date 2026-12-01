@@ -37,6 +37,8 @@ final class DutyController: ObservableObject {
     // 관찰값 (메뉴 표시용)
     @Published private(set) var agents: [AgentKind: Int] = [:]
     @Published private(set) var agentStatus: [AgentKind: AgentActivity.Status] = [:]
+    /// 이번 앱 세션에서 가상 화면 만들기에 실패했으면 야투경 메뉴를 끈다
+    @Published private(set) var nightVisionFailed = false
     @Published private(set) var otherHolders: (display: [String], system: [String]) = ([], [])
     @Published private(set) var battery: BatteryStatus?
     @Published private(set) var now = Date()
@@ -144,7 +146,7 @@ final class DutyController: ObservableObject {
 
     var pose: Sprites.Pose { demoPose ?? NightVisionPolicy.pose(engine.pose(at: Date()), active: virtualDisplay.isActive) }
 
-    var nightVisionSupported: Bool { VirtualDisplay.isSupported }
+    var nightVisionAvailable: Bool { VirtualDisplay.isSupported && !nightVisionFailed }
 
     var currentSpeech: String? {
         if let localSpeech, Date() < localSpeech.until { return localSpeech.text }
@@ -166,7 +168,7 @@ final class DutyController: ObservableObject {
             return L10n.t("전투휴식 중 (폭염 경보) — 식으면 복귀", "Combat rest (heat warning) — resumes when cool", "降温休息中（过热警报）— 降温后恢复")
         }
         // 근무 중이면 이번 근무가 실제로 지키는 것(화면이 꺼지는지)까지 보인다
-        let effect = virtualDisplay.isActive ? NightVisionPolicy.effect() : engine.effectiveMode.effect()
+        let effect = engine.effectiveMode.effect()
         if isOnDuty, let remainingText {
             return L10n.t("근무 중 · \(remainingText) 남음 · \(effect)", "On duty · \(remainingText) left · \(effect)", "值班中 · 剩余 \(remainingText) · \(effect)")
         }
@@ -278,7 +280,7 @@ final class DutyController: ObservableObject {
             writeLog(L10n.t("🥽 야투경 벗음 — 가상 화면 내림", "🥽 Night vision off — virtual screen removed", "🥽 摘下夜视仪 — 已移除虚拟屏幕"))
             return
         }
-        guard !virtualDisplay.isActive, nightVisionTries < 2 else { return }
+        guard !virtualDisplay.isActive, !nightVisionFailed, nightVisionTries < 2 else { return }
         nightVisionTries += 1
         let started = virtualDisplay.start {
             MainActor.assumeIsolated {
@@ -293,7 +295,7 @@ final class DutyController: ObservableObject {
             writeLog(L10n.t("🥽 야투경 착용 — 덮개 닫아도 가상 화면 유지 (1920×1080)", "🥽 Night vision on — virtual screen kept while the lid is closed (1920×1080)",
                             "🥽 戴上夜视仪 — 合盖时保留虚拟屏幕 (1920×1080)"))
         } else {
-            nightVisionTries = 2
+            nightVisionFailed = true
             writeLog(L10n.t("⚠️ 야투경 실패 — 가상 화면을 만들지 못함 (근무는 계속)", "⚠️ Night vision failed — could not create the virtual screen (watch continues)",
                             "⚠️ 夜视仪失败 — 无法创建虚拟屏幕（继续值班）"))
         }

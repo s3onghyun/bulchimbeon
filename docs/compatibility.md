@@ -36,7 +36,7 @@ defaults write io.github.s3onghyun.bulchimbeon checkForUpdates -bool false   # �
 
 앱 언어는 macOS 표준인 앱 도메인 `AppleLanguages` 를 쓴다 (메뉴 **언어 / Language**).
 
-`nightVision` 은 실험 기능이다. 키 이름과 값 형식은 지키지만, macOS 비공개 기능(`CGVirtualDisplay`)을 쓰므로 켜 두어도 그 macOS 에서 가상 화면을 만들 수 없으면 메뉴가 비활성이 되고 근무일지에 한 줄 남긴 채 근무만 선다.
+`nightVision` 은 실험 기능이다. 키 이름과 값 형식은 지키지만, macOS 비공개 기능(`CGVirtualDisplay`)을 쓰므로 켜 두어도 그 macOS 에 비공개 클래스가 없으면 메뉴가 비활성이고, 가상 화면을 만들지 못하면 근무일지에 한 줄 남기고 그 앱 세션 동안 메뉴가 비활성이 된 채 근무만 선다.
 
 `uniformTheme` 의 테마 id 는 한 번 출시되면 이름을 바꾸거나 없애지 않는다. 테마는 늘어날 수 있다.
 군복은 사용자가 메뉴에서 고른 것만 입는다 (언어·지역으로 자동 선택하지 않는다). 테마의 색·모양은 약속하지 않는다.
