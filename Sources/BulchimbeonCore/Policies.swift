@@ -320,3 +320,29 @@ public struct CPUHistory: Sendable {
         return result
     }
 }
+
+/// 🥽 야투경 (실험적): 덮개 근무 중 macOS 비공개 기능(CGVirtualDisplay)으로 가상 화면 하나를 띄워,
+/// 덮개를 닫아도 화면·창이 살아 있게 한다 (스크린샷용). 기본 꺼짐.
+public enum NightVisionPolicy {
+    /// 가상 화면을 띄워 둘 때: 설정이 켜져 있고, 덮개 근무가 실제로 서 있을 때만.
+    /// 덮개 잠자기가 아직 꺼지지 않았으면(관리자 승인 창이 떠 있는 동안 등) 기다린다. 전투휴식·대체 근무 중엔 내린다.
+    public static func shouldHold(enabled: Bool, onDuty: Bool, resting: Bool, mode: DutyMode, lidSleepDisabled: Bool) -> Bool {
+        enabled && onDuty && !resting && mode == .lid && lidSleepDisabled
+    }
+
+    public static func shouldHold(enabled: Bool, engine: DutyEngine) -> Bool {
+        shouldHold(enabled: enabled, onDuty: engine.isOnDuty, resting: engine.resting,
+                   mode: engine.effectiveMode, lidSleepDisabled: engine.lidSleepDisabled)
+    }
+
+    /// 가상 화면이 떠 있으면 근무 중 이등병은 야투경을 쓴다.
+    public static func pose(_ pose: Sprites.Pose, active: Bool) -> Sprites.Pose {
+        active && pose == .duty ? .nightVision : pose
+    }
+
+    /// 가상 화면을 띄운 근무가 실제로 지키는 것 (`DutyMode.effect` 대신)
+    public static func effect(_ lang: L10n.Language = L10n.language) -> String {
+        L10n.t("덮개 닫아도 맥 깨어 있음 · 🥽 가상 화면 유지", "Mac stays awake with the lid closed · 🥽 virtual screen kept on",
+               "合盖也保持 Mac 唤醒 · 🥽 保留虚拟屏幕", lang)
+    }
+}

@@ -6,6 +6,7 @@ enum SpriteGolden {
         "P": 0xFF9E9E, "M": 0xC0504D, "U": 0x6E8048, "u": 0x4F5E33,
         "B": 0x2F2A2A, "L": 0x9A9A9A, "Y": 0xFFE66B, "y": 0xFFF4B0,
         "Z": 0x9DB8FF, "W": 0xFFFFFF, "D": 0x2E3B2A, "d": 0x3C4C36,
+        "G": 0x7CFF6B, "g": 0x2FA84F,
     ]
 
     /// 포즈 → `uniqueFrames` 의 번호 (프레임 순서 그대로)
@@ -16,6 +17,7 @@ enum SpriteGolden {
         "salute": [6, 6, 7, 7],
         "patrol": [8, 9],
         "heat": [10, 11],
+        "nightVision": [12, 12, 12, 13],
     ]
 
     static let uniqueFrames: [[String]] = [
@@ -227,6 +229,42 @@ enum SpriteGolden {
             "..KSSSSSSSSSK...",
             "..KSKKSSSKKSKZ..",
             ".ZKPSSSKSSSPK...",
+            "...KSSSSSSSK....",
+            "....KKKKKKK.....",
+            "...KUUUuUUUK....",
+            "..KSUUUuUUUSK...",
+            "...KUUUuUUUK....",
+            "...KUUKKKUUK....",
+            "...KBBK.KBBK....",
+        ],
+        [
+            "....KKKKKKK.....",
+            "...KhhHHHHHK....",
+            "..KhHHHHHHHHK...",
+            "..KHHHHLHHHHK...",
+            ".KKKKKKKKKKKKK..",
+            "..KKKKKKKKKKK...",
+            "..KGKGKKKGKGK...",
+            "..KgKgKKKgKgK...",
+            "..KPSSSMSSSPK...",
+            "...KSSSSSSSK....",
+            "....KKKKKKK.....",
+            "...KUUUuUUUK....",
+            "..KSUUUuUUUSK...",
+            "...KUUUuUUUK....",
+            "...KUUKKKUUK....",
+            "...KBBK.KBBK....",
+        ],
+        [
+            "....KKKKKKK.....",
+            "...KhhHHHHHK....",
+            "..KhHHHHHHHHK...",
+            "..KHHHHLHHHHK...",
+            ".KKKKKKKKKKKKK..",
+            "..KKKKKKKKKKK...",
+            "..KWKGKKKWKGK...",
+            "..KgKgKKKgKgK...",
+            "..KPSSSMSSSPK...",
             "...KSSSSSSSK....",
             "....KKKKKKK.....",
             "...KUUUuUUUK....",

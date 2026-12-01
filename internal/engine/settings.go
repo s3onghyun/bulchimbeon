@@ -20,6 +20,8 @@ const (
 	KeyPatrolScale          = "patrolScale"
 	KeyUniformTheme         = "uniformTheme"
 	KeyCheckForUpdates      = "checkForUpdates"
+	// KeyNightVision (macOS only): keep a virtual screen during a lid-closed watch (experimental).
+	KeyNightVision = "nightVision"
 
 	// KeySimulateHeat is internal (not promised): `normal|caution|advisory|alert`, for testing.
 	KeySimulateHeat = "simulateHeat"
@@ -27,7 +29,7 @@ const (
 
 // PublicSettingsKeys lists the promised keys in their frozen order.
 var PublicSettingsKeys = []string{KeyDutyMode, KeyBatteryFloor, KeyAgentGraceMinutes, KeyAgentWatchCountsIdle,
-	KeyCustomAgents, KeyPatrolEnabled, KeyPatrolScale, KeyUniformTheme, KeyCheckForUpdates}
+	KeyCustomAgents, KeyPatrolEnabled, KeyPatrolScale, KeyUniformTheme, KeyCheckForUpdates, KeyNightVision}
 
 // InternalSettingsKeys are app state on macOS and may change at any time.
 var InternalSettingsKeys = []string{"dutyOrder", "dutyOrderUntil", "lidEngagedByUs", "hasSeenWelcome", KeySimulateHeat,

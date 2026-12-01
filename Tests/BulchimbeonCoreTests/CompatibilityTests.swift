@@ -8,7 +8,7 @@ import Testing
     @Test func publicSettingsKeysAreFrozen() {
         let keys = SettingsKey.allCases.filter(\.isPublic).map(\.rawValue)
         #expect(keys == ["dutyMode", "batteryFloor", "agentGraceMinutes", "agentWatchCountsIdle",
-                         "customAgents", "patrolEnabled", "patrolScale", "uniformTheme", "checkForUpdates"])
+                         "customAgents", "patrolEnabled", "patrolScale", "uniformTheme", "checkForUpdates", "nightVision"])
     }
 
     @Test func publicSettingValuesAreFrozen() {
@@ -23,6 +23,7 @@ import Testing
         #expect(Set(["default", "navy", "arctic"]).isSubset(of: UniformTheme.all.map(\.id)))
         #expect(SettingsValues.defaultUniformTheme == "default")
         #expect(SettingsValues.defaultCheckForUpdates == true)
+        #expect(SettingsValues.defaultNightVision == false)
     }
 
     @Test func launchArgumentsAreFrozen() {

@@ -16,6 +16,8 @@ public enum SettingsKey: String, CaseIterable, Sendable {
     case uniformTheme
     /// 하루 한 번 GitHub 에서 새 버전을 확인 (기본 켜짐)
     case checkForUpdates
+    /// 야투경: 덮개 근무 중 가상 화면 유지 (실험적, 기본 꺼짐, macOS 전용)
+    case nightVision
 
     // 내부 상태 — 재시작 복귀용, 손대지 않는다
     case dutyOrder
@@ -33,7 +35,7 @@ public enum SettingsKey: String, CaseIterable, Sendable {
     public var isPublic: Bool {
         switch self {
         case .dutyMode, .batteryFloor, .agentGraceMinutes, .agentWatchCountsIdle,
-             .customAgents, .patrolEnabled, .patrolScale, .uniformTheme, .checkForUpdates:
+             .customAgents, .patrolEnabled, .patrolScale, .uniformTheme, .checkForUpdates, .nightVision:
             true
         case .dutyOrder, .dutyOrderUntil, .lidEngagedByUs, .hasSeenWelcome, .simulateHeat,
              .updateLastCheck, .updateLatestVersion, .updateCriticalBelow:
@@ -53,6 +55,7 @@ public enum SettingsValues {
     /// `uniformTheme` 값은 `UniformTheme.all` 의 id. 모르는 값이면 기본.
     public static let defaultUniformTheme = UniformTheme.default.id
     public static let defaultCheckForUpdates = true
+    public static let defaultNightVision = false
 }
 
 /// 공개 실행 인자. 나머지(`--demo`, `--demo-scale`)는 홍보 녹화용이라 약속하지 않는다.

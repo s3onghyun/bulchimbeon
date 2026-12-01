@@ -21,6 +21,8 @@ public enum Palette {
         "W": 0xFFFFFF, // 별
         "D": 0x2E3B2A, // 땅
         "d": 0x3C4C36, // 땅 하이라이트
+        "G": 0x7CFF6B, // 야투경 렌즈
+        "g": 0x2FA84F, // 야투경 렌즈 (아래)
     ]
 
     #if canImport(CoreGraphics)
@@ -87,6 +89,7 @@ public enum Sprites {
         case salute   // 🫡 근무 교대
         case patrol   // 🚶 순찰 — 오른쪽을 보고 걷기 (왼쪽은 mirrored)
         case heat     // 🥵 폭염 — 땀 뻘뻘, 전투휴식
+        case nightVision // 🥽 야투경 — 덮개 근무 중 가상 화면을 지킬 때 (렌즈 반짝)
     }
 
     public static func frames(_ pose: Pose) -> [PixelSprite] {
@@ -98,6 +101,7 @@ public enum Sprites {
         case .salute: [salute, salute, saluteSparkle, saluteSparkle]
         case .patrol: [walkA, walkB]
         case .heat: [heatA, heatB]
+        case .nightVision: [nightVision, nightVision, nightVision, nightVisionGlint]
         }
     }
 
@@ -150,6 +154,23 @@ public enum Sprites {
     // 폭염: 감은 눈 + 땀방울이 흘러내림
     static let heatA = sleepingB.placing(PixelSprite(["Z"]), x: 1, y: 6).placing(PixelSprite(["Z"]), x: 13, y: 5)
     static let heatB = sleepingB.placing(PixelSprite(["Z"]), x: 1, y: 8).placing(PixelSprite(["Z"]), x: 13, y: 7)
+
+    // 야투경: 방탄모 앞 거치대(L)에 단 4안 야투경을 눈 위로 내렸다. 손전등은 필요 없다.
+    // 렌즈 넷은 한 칸씩 띄워 메뉴바 1x 에서도 따로 보인다
+    static let nightVision = PixelSprite(Array(helmet.prefix(3)) + [
+        "..KHHHHLHHHHK...",
+        ".KKKKKKKKKKKKK..",
+        "..KKKKKKKKKKK...",
+        "..KGKGKKKGKGK...",
+        "..KgKgKKKgKgK...",
+        "..KPSSSMSSSPK...",
+        "...KSSSSSSSK....",
+        "....KKKKKKK.....",
+        "...KUUUuUUUK....",
+        "..KSUUUuUUUSK...",
+    ] + legs)
+
+    static let nightVisionGlint = nightVision.placing(PixelSprite(["W"]), x: 3, y: 6).placing(PixelSprite(["W"]), x: 9, y: 6)
 
     static let dutyDark = PixelSprite(helmet + face(eyes: eyesFront) + [
         "...KUUUuUUUK....",

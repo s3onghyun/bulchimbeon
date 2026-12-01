@@ -55,7 +55,7 @@ var Keys = []string{engine.KeyDutyMode, engine.KeyBatteryFloor, engine.KeyAgentG
 	engine.KeyCheckForUpdates}
 
 // macOSOnly are public keys with no meaning outside the macOS app.
-var macOSOnly = []string{engine.KeyPatrolEnabled, engine.KeyPatrolScale}
+var macOSOnly = []string{engine.KeyPatrolEnabled, engine.KeyPatrolScale, engine.KeyNightVision}
 
 // Load reads the settings file. A missing file means defaults. Problems lists stored
 // values that were ignored.
