@@ -214,6 +214,14 @@ The release workflow does not touch the Homebrew tap or the AUR. After tagging, 
 - [ ] Keep `uninstall quit: "io.github.s3onghyun.bulchimbeon"` in the tap's `Casks/bulchimbeon.rb`: the in-app Homebrew
       update relies on `brew upgrade --cask` quitting the running app so the reopen starts the new version
 - [ ] `./scripts/bump-aur.sh X.Y.Z`, then land `packaging/aur/bulchimbeon-bin/` in a small PR
+- [ ] In `docs/release-notes/vX.Y.Z.md`, write the Homebrew lines with the one-time trust (Homebrew 6.0+) and the
+      fully-qualified name; do not copy the older notes' short `brew upgrade --cask bulchimbeon`:
+
+      ```sh
+      brew trust s3onghyun/tap # once (Homebrew 6.0+)
+      brew install --cask s3onghyun/tap/bulchimbeon
+      brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon
+      ```
 - [ ] Critical fix? Put `<!-- bulchimbeon: critical -->` on its own line in `docs/release-notes/vX.Y.Z.md` (the release
       body), so the app's update menu item says "(recommended: important fix)". To keep urging users of a known-bad
       version from a later, ordinary release, use `<!-- bulchimbeon: critical below X.Y.Z -->` (versions older than
@@ -425,6 +433,14 @@ gh workflow run release.yml --ref main -f run_id=<1단계 run id>   # 2단계, A
 - [ ] tap 의 `Casks/bulchimbeon.rb` 에 `uninstall quit: "io.github.s3onghyun.bulchimbeon"` 을 그대로 둡니다: 앱 안의 Homebrew
       업데이트는 `brew upgrade --cask` 가 돌고 있는 앱을 끝내야 다시 열 때 새 버전이 뜹니다
 - [ ] `./scripts/bump-aur.sh X.Y.Z` 후 `packaging/aur/bulchimbeon-bin/` 을 작은 PR 로 반영
+- [ ] `docs/release-notes/vX.Y.Z.md` 의 Homebrew 줄은 한 번만 하는 trust (Homebrew 6.0 이상) 와 전체 이름으로 씁니다. 예전
+      노트의 짧은 `brew upgrade --cask bulchimbeon` 을 그대로 옮기지 않습니다:
+
+      ```sh
+      brew trust s3onghyun/tap # once (Homebrew 6.0+)
+      brew install --cask s3onghyun/tap/bulchimbeon
+      brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon
+      ```
 - [ ] 중요 수정이면 `docs/release-notes/vX.Y.Z.md` (릴리스 본문) 에 `<!-- bulchimbeon: critical -->` 을 한 줄로 넣어, 앱의 업데이트
       메뉴에 "(권장: 중요 수정)" 이 붙게 합니다. 뒤의 일반 릴리스에서도 문제 버전 사용자에게 계속 권하려면
       `<!-- bulchimbeon: critical below X.Y.Z -->` (X.Y.Z 보다 낮은 버전). HTML 주석이라 릴리스 페이지에는 보이지 않고, 형식은
