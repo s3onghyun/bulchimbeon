@@ -18,7 +18,7 @@
 
 ## はじめに
 
-インストール: `brew install --cask s3onghyun/tap/bulchimbeon` — または [最新の macOS 用 zip をダウンロード](https://github.com/s3onghyun/bulchimbeon/releases)して `/Applications` に移動します。
+インストール: 一度だけ `brew trust s3onghyun/tap`（Homebrew 6.0 以降）、続けて `brew install --cask s3onghyun/tap/bulchimbeon` — または [最新の macOS 用 zip をダウンロード](https://github.com/s3onghyun/bulchimbeon/releases)して `/Applications` に移動します。
 
 **初回起動:** 0.12.6 から Developer ID で署名し Apple の公証を受けているので、そのまま開きます。macOS が
 インターネットからダウンロードしたアプリを開くか一度確認することがあり、その場合は **開く** を押します。通知の許可を
@@ -170,11 +170,15 @@ Bulchimbeon は**エージェントが作業している間だけ**起きてい�
 ## インストール
 
 ```bash
+brew trust s3onghyun/tap        # 一度だけ（Homebrew 6.0 以降）
 brew install --cask s3onghyun/tap/bulchimbeon
 
 # アップデート — Homebrew の自動更新間隔が長いため、先に tap を更新
-brew update && brew upgrade --cask bulchimbeon
+brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon
 ```
+
+Homebrew 6.0 から、Homebrew 公式でない tap は trust しないと使えません。それより前にインストールした場合は、一度だけ `brew trust s3onghyun/tap` を実行してください。
+しないと `brew upgrade` はこのアプリを何も言わずに飛ばし、`brew upgrade --cask bulchimbeon` は "untrusted tap" エラーになります。
 
 macOS 13 以降、ユニバーサル（Apple Silicon・Intel）。
 

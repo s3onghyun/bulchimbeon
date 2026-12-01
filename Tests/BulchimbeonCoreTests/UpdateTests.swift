@@ -118,7 +118,7 @@ import Testing
         for lang in L10n.Language.allCases {
             let script = try #require(UpdateInstaller.homebrewScript(brew: "/opt/homebrew/bin/brew", pid: 4242, running: v0102, lang: lang))
             #expect(script.hasPrefix("#!/bin/sh\n"))
-            #expect(script.contains("'/opt/homebrew/bin/brew' update && '/opt/homebrew/bin/brew' upgrade --cask bulchimbeon"))
+            #expect(script.contains("'/opt/homebrew/bin/brew' update && '/opt/homebrew/bin/brew' upgrade --cask s3onghyun/tap/bulchimbeon"))
             #expect(script.contains("'/usr/bin/open' -b io.github.s3onghyun.bulchimbeon"))
             #expect(script.contains("rm -f -- \"$0\""))
             // 문구는 작은따옴표로 감싸 셸이 해석하지 않는다

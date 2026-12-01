@@ -96,9 +96,9 @@ final class UpdateController: ObservableObject {
         switch method {
         case .homebrew:
             alert.informativeText = L10n.t(
-                "Homebrew 로 설치했으므로 터미널에서 brew upgrade --cask bulchimbeon 을 실행합니다. 진행 과정이 터미널에 그대로 보이고, 끝나면 불침번이 다시 열립니다.",
-                "Bulchimbeon was installed with Homebrew, so Terminal will run brew upgrade --cask bulchimbeon. Every step shows in Terminal, and Bulchimbeon reopens when it is done.",
-                "Bulchimbeon 是通过 Homebrew 安装的，因此将在“终端”中运行 brew upgrade --cask bulchimbeon。每一步都会显示在终端中，完成后 Bulchimbeon 会重新打开。")
+                "Homebrew 로 설치했으므로 터미널에서 brew upgrade --cask s3onghyun/tap/bulchimbeon 을 실행합니다. 진행 과정이 터미널에 그대로 보이고, 끝나면 불침번이 다시 열립니다.",
+                "Bulchimbeon was installed with Homebrew, so Terminal will run brew upgrade --cask s3onghyun/tap/bulchimbeon. Every step shows in Terminal, and Bulchimbeon reopens when it is done.",
+                "Bulchimbeon 是通过 Homebrew 安装的，因此将在“终端”中运行 brew upgrade --cask s3onghyun/tap/bulchimbeon。每一步都会显示在终端中，完成后 Bulchimbeon 会重新打开。")
         case .direct:
             alert.informativeText = L10n.t(
                 "릴리스 zip 을 내려받아 체크섬과 코드 서명을 확인한 뒤 앱을 바꾸고 다시 시작합니다. 하던 근무는 다시 시작한 뒤 이어집니다 (덮개 근무는 시스템 근무로 이어지고 다음 근무에서 다시 승인을 받습니다).",

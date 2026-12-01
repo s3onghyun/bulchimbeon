@@ -227,7 +227,7 @@ func Instructions(offer engine.Offer, install, arch string, lang engine.Lang) []
 	case install == InstallAUR:
 		how = run + "yay -Syu bulchimbeon-bin" + t(" (다른 AUR 도우미도 됨)", " (or your AUR helper)", "（或其他 AUR 助手）")
 	case install == InstallHomebrew:
-		how = run + "brew update && brew upgrade bulchimbeon-linux"
+		how = run + "brew update && brew upgrade s3onghyun/tap/bulchimbeon-linux"
 	default:
 		how = t("릴리스 페이지에서 tarball 을 받아 풀고 ./install-linux.sh 를 실행하세요",
 			"Download the tarball from the release page, unpack it and run ./install-linux.sh",

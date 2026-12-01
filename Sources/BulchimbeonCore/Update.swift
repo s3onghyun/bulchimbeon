@@ -227,7 +227,8 @@ public struct UpdateOffer: Equatable, Sendable {
 /// macOS 앱의 업데이트 설치에서 시스템을 부르지 않는 판단들. 실제 내려받기·서명 확인·교체는 앱 쪽 껍데기가 한다.
 ///
 /// - Homebrew 로 설치했으면 (`<prefix>/Caskroom/bulchimbeon` 기록) 앱이 스스로 바꾸지 않고, 보이는 터미널에서
-///   `brew upgrade --cask bulchimbeon` 을 돌린다. cask 는 `auto_updates` 를 선언하지 않으므로 brew 의 기록과 어긋나지 않게.
+///   `brew upgrade --cask s3onghyun/tap/bulchimbeon` 을 돌린다. cask 는 `auto_updates` 를 선언하지 않으므로 brew 의 기록과 어긋나지 않게.
+///   tap 이 붙은 정식 이름이라야 Homebrew 6.0+ 가 trust 안 된 tap 이어도 이 cask 를 trust 하고 진행한다 (짧은 이름은 거부된다).
 /// - 아니면 릴리스 zip 을 받아 `.sha256` 과 맞추고, 새 번들의 서명이 지금 앱과 같은지 확인한 뒤에만 교체한다.
 public enum UpdateInstaller {
     public enum Method: Equatable, Sendable {
@@ -237,6 +238,8 @@ public enum UpdateInstaller {
 
     public static let homebrewPrefixes = ["/opt/homebrew", "/usr/local"]
     public static let caskName = "bulchimbeon"
+    /// `brew upgrade` 에 넘기는 tap 이 붙은 이름. 설치 기록 (`Caskroom`, `brew list`) 은 짧은 `caskName` 을 쓴다.
+    public static let qualifiedCaskName = "s3onghyun/tap/bulchimbeon"
     public static let bundleIdentifier = "io.github.s3onghyun.bulchimbeon"
 
     public static func method(isDirectory: (String) -> Bool) -> Method {
@@ -268,9 +271,9 @@ public enum UpdateInstaller {
         rm -f -- "$0"
         rmdir -- "${0%/*}" 2>/dev/null
         \(t("불침번 업데이트: Homebrew 로 새 버전을 설치합니다.", "Bulchimbeon update: installing the new version with Homebrew.", "Bulchimbeon 更新：使用 Homebrew 安装新版本。"))
-        echo '$ brew update && brew upgrade --cask \(caskName)'
+        echo '$ brew update && brew upgrade --cask \(qualifiedCaskName)'
         echo
-        \(b) update && \(b) upgrade --cask \(caskName)
+        \(b) update && \(b) upgrade --cask \(qualifiedCaskName)
         code=$?
         echo
         if [ "$code" -ne 0 ]; then
