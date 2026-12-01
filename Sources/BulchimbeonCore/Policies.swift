@@ -339,4 +339,60 @@ public enum NightVisionPolicy {
     public static func pose(_ pose: Sprites.Pose, active: Bool) -> Sprites.Pose {
         active && pose == .duty ? .nightVision : pose
     }
+
+    /// 메뉴 토글 아래 상태 한 줄. 꺼져 있으면 nil.
+    public static func statusLine(enabled: Bool, active: Bool, failed: Bool) -> String? {
+        if failed {
+            return L10n.t("⚠️ 이번 실행에서 가상 화면을 만들지 못함", "⚠️ Could not create the virtual screen this session",
+                          "⚠️ 本次运行未能创建虚拟屏幕")
+        }
+        guard enabled else { return nil }
+        return active
+            ? L10n.t("🥽 착용 중 (가상 화면 1920×1080)", "🥽 Wearing (virtual screen 1920×1080)", "🥽 佩戴中（虚拟屏幕 1920×1080）")
+            : L10n.t("대기 중 — 덮개 근무를 서면 야투경을 씀", "Standing by — worn once the lid watch is on",
+                     "待命 — 合盖值班开始后戴上")
+    }
+}
+
+/// 🚶 화면 위 순찰병의 걸음새. 근무 중엔 끝에서 끝까지 걷고, 야투경을 쓰면 조금 느리게
+/// 몇 걸음씩 걷다가 멈춰 좌우를 살핀다 (조용히 지키는 걸음). 다른 자세는 걷지 않는다 (nil).
+public enum PatrolGait: Equatable, Sendable {
+    case march // 🪖 근무 중
+    case prowl // 🥽 야투경
+
+    public init?(_ pose: Sprites.Pose) {
+        switch pose {
+        case .duty: self = .march
+        case .nightVision: self = .prowl
+        case .standby, .salute, .patrol, .sleeping, .heat: return nil
+        }
+    }
+
+    /// 걷는 속도 (pt/s)
+    public var speed: Double { self == .march ? 45 : 30 }
+    /// 걸음 프레임 간격 (초)
+    public var stepInterval: Double { self == .march ? 0.25 : 0.35 }
+    /// 살피기 프레임 간격 (초)
+    public static let lookInterval = 0.5
+
+    /// 다음에 멈출 곳. `end` 는 걷는 방향의 끝. 야투경은 한 번에 240pt 까지만 걷는다.
+    public func target(from x: Double, toward end: Double) -> Double {
+        guard self == .prowl else { return end }
+        return x < end ? min(end, x + 240) : max(end, x - 240)
+    }
+
+    /// 오른쪽을 보고 걷는 프레임 (왼쪽은 이것을 `mirrored()`)
+    public func walkFrames(theme: UniformTheme) -> [PixelSprite] {
+        switch self {
+        case .march: Sprites.frames(.patrol, theme: theme)
+        case .prowl: [Sprites.nightWalkA, Sprites.nightWalkB].map { theme.dress($0) }
+        }
+    }
+
+    /// 멈춰서 좌우를 살피는 프레임 (`lookInterval` 마다, 마지막에 렌즈 반짝). 쉬지 않고 걷는 걸음새는 빈 배열.
+    public func lookFrames(theme: UniformTheme) -> [PixelSprite] {
+        guard self == .prowl else { return [] }
+        let eyes = theme.dress(Sprites.nightVision), glint = theme.dress(Sprites.nightVisionGlint)
+        return [eyes, eyes, eyes.mirrored(), eyes.mirrored(), glint, eyes]
+    }
 }
