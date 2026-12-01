@@ -3,7 +3,7 @@
 # Updated by scripts/bump-aur.sh after it verifies the release's checksums and build provenance;
 # see packaging/aur/README.md.
 pkgname=bulchimbeon-bin
-pkgver=0.12.7
+pkgver=0.12.8
 pkgrel=1
 pkgdesc='Keep the machine awake while AI coding agents work'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ backup=('etc/xdg/autostart/bulchimbeon-tray.desktop')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/bulchimbeon_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/bulchimbeon_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('2ad1e4cc988feea4980652cd52b11652c0af0eb1bbc39777fdb50e839cc71889')
-sha256sums_aarch64=('1c4d885f186a7f1aebb1d7f7c2724d49a75fd80aa028d09fcde95d66fc150d16')
+sha256sums_x86_64=('914337ab66ebffe03a7355d353df75e4a63339622a63a6d5e08f29f6813da19f')
+sha256sums_aarch64=('cb98422a8b8ca8a731536a61776404cd84d4e8e23e86b6a9a167051c79dd91be')
 
 package() {
   local goarch=amd64
