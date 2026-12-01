@@ -35,7 +35,6 @@ final class PatrolController: ObservableObject {
     private var facingRight = false
     private var placed = false
 
-    private let walkSpeed: CGFloat = 45 // pt/s
     private let margin: CGFloat = 24
 
     private init(duty: DutyController) {
@@ -128,23 +127,34 @@ final class PatrolController: ObservableObject {
         guard panel?.isVisible == true, let pose = currentPose else { return }
         legTimer?.invalidate()
         let x = min(max(view.currentX, margin), maxX)
-        switch pose {
-        case .duty:
-            walk(from: x, to: facingRight ? maxX : margin)
-        case .standby where abs(x - cornerX) > 1:
-            walk(from: x, to: cornerX) // 대기 위치(오른쪽 구석)로 걸어간 뒤 두리번
-        case .standby, .salute, .patrol, .sleeping, .heat, .nightVision:
+        if let gait = PatrolGait(pose) {
+            let end = facingRight ? maxX : margin
+            walk(from: x, to: CGFloat(gait.target(from: Double(x), toward: Double(end))), gait: gait)
+        } else if pose == .standby && abs(x - cornerX) > 1 {
+            walk(from: x, to: cornerX, gait: .march) // 대기 위치(오른쪽 구석)로 걸어간 뒤 두리번
+        } else {
             view.stand(at: x, frames: Sprites.frames(pose, theme: view.theme), interval: 0.5)
         }
     }
 
-    private func walk(from x: CGFloat, to target: CGFloat) {
-        facingRight = target > x
-        let frames = Sprites.frames(.patrol, theme: view.theme).map { facingRight ? $0 : $0.mirrored() }
-        let duration = max(0.1, abs(target - x) / walkSpeed)
-        view.walk(from: x, to: target, duration: duration, frames: frames, interval: 0.25)
-        let timer = Timer(timeInterval: duration, repeats: false) { _ in
-            MainActor.assumeIsolated { PatrolController.shared.arrived() }
+    private func walk(from x: CGFloat, to target: CGFloat, gait: PatrolGait) {
+        if abs(target - x) > 1 { facingRight = target > x }
+        let frames = gait.walkFrames(theme: view.theme).map { facingRight ? $0 : $0.mirrored() }
+        let duration = max(0.1, abs(target - x) / CGFloat(gait.speed))
+        view.walk(from: x, to: target, duration: duration, frames: frames, interval: gait.stepInterval)
+        schedule(after: duration) { $0.arrived() }
+    }
+
+    /// 야투경: 멈춰서 좌우를 살핀 뒤 다시 걷는다
+    private func look(_ gait: PatrolGait) {
+        let frames = gait.lookFrames(theme: view.theme)
+        view.stand(at: view.currentX, frames: frames, interval: PatrolGait.lookInterval)
+        schedule(after: PatrolGait.lookInterval * Double(frames.count)) { $0.restartMotion() }
+    }
+
+    private func schedule(after seconds: TimeInterval, _ next: @escaping @MainActor (PatrolController) -> Void) {
+        let timer = Timer(timeInterval: seconds, repeats: false) { _ in
+            MainActor.assumeIsolated { next(PatrolController.shared) }
         }
         RunLoop.main.add(timer, forMode: .common)
         legTimer = timer
@@ -156,10 +166,13 @@ final class PatrolController: ObservableObject {
         restartMotion()
     }
 
-    /// 끝(또는 대기 위치)에 도착: 근무 중이면 돌아서고, 대기면 두리번
+    /// 멈출 곳(또는 대기 위치)에 도착: 근무 중이면 끝에서 돌아서고, 야투경이면 살핀 뒤 계속, 대기면 두리번
     private func arrived() {
         guard let pose = currentPose else { return }
-        if pose == .duty { facingRight.toggle() }
+        if let gait = PatrolGait(pose) {
+            if abs(view.currentX - (facingRight ? maxX : margin)) <= 1 { facingRight.toggle() }
+            if !gait.lookFrames(theme: view.theme).isEmpty { look(gait); return }
+        }
         restartMotion()
     }
 

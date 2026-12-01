@@ -20,6 +20,7 @@ The app's screen shows vendor `16963` (`0x4243`), model `16964` (`0x4244`), `192
    `defaults read io.github.s3onghyun.bulchimbeon` first and put back what you change.
 2. **Off by default.** Select **Stay awake with lid closed**. The menu shows **Night vision: keep a virtual screen while the lid is closed (experimental)** unticked. Start a 30-minute watch and approve the admin prompt. `online displays` has no `16963 16964` screen.
 3. **On.** Tick night vision. Within five seconds `online displays` lists `16963 16964 1920 1080`, the duty log has "🥽 Night vision on", the menu-bar soldier wears the four-lens goggles, and `pmset -g assertions` lists `PreventUserIdleDisplaySleep` named "Bulchimbeon night vision: …".
+   Under the toggle the menu reads **🥽 Wearing (virtual screen 1920×1080)** (before the lid watch starts, **Standing by — worn once the lid watch is on**; after a creation failure, **⚠️ Could not create the virtual screen this session** whether or not the item is ticked). With patrol mode on, the goggled private keeps walking below the menu bar, slower than on duty, stopping every 240 pt or so to look left and right (lens glint) and turning at the screen edges.
 4. **Lid closed.** With power connected, close the lid for two minutes. Over SSH (or from a terminal that has Screen Recording permission), `online displays` still lists the screen and `screencapture -x /tmp/nv.png` succeeds; `pmset -g log | grep -i " Sleep "` shows no new sleep. Open the lid.
 5. **Watch ends.** Choose **Stand down**. The screen disappears from `online displays` at once, the duty log has "🥽 Night vision off", and the display-sleep assertion is gone.
 6. **Other modes.** Switch to **Display may sleep** and start a watch: no virtual screen, and the night-vision item is hidden.
@@ -42,6 +43,7 @@ vendor `16963`, model `16964`, `1920 1080` 으로 보인다.
    `io.github.s3onghyun.bulchimbeon` 도메인에 썼다. 먼저 `defaults read io.github.s3onghyun.bulchimbeon` 으로 적어 두고 바꾼 값을 되돌린다.
 2. **기본 꺼짐.** **덮개 닫아도 깨어 있음** 을 고르면 **야투경: 덮개 닫아도 화면 유지 (실험적)** 이 꺼진 채 보인다. 30분 근무를 서고 관리자 승인을 한다. `online displays` 에 `16963 16964` 화면이 없다.
 3. **켜기.** 야투경을 켠다. 5초 안에 `online displays` 에 `16963 16964 1920 1080` 이 보이고, 근무일지에 "🥽 야투경 착용", 메뉴바 이등병이 4안 야투경을 쓰고, `pmset -g assertions` 에 "Bulchimbeon night vision: …" 이름의 `PreventUserIdleDisplaySleep` 이 있다.
+   토글 아래에 **🥽 착용 중 (가상 화면 1920×1080)** 이 보인다 (덮개 근무 전이면 **대기 중 — 덮개 근무를 서면 야투경을 씀**, 생성에 실패했으면 켬·끔과 상관없이 **⚠️ 이번 실행에서 가상 화면을 만들지 못함**). 순찰 모드가 켜져 있으면 야투경을 쓴 이등병이 메뉴바 아래를 근무 때보다 느리게 걷다가 240pt 쯤마다 멈춰 좌우를 살피고(렌즈 반짝), 화면 끝에서 돌아선다.
 4. **덮개 닫기.** 전원을 연결한 채 덮개를 2분 닫는다. SSH(또는 화면 기록 권한이 있는 터미널)에서 `online displays` 에 화면이 그대로 있고 `screencapture -x /tmp/nv.png` 가 성공하며, `pmset -g log | grep -i " Sleep "` 에 새 잠자기가 없다. 덮개를 연다.
 5. **근무 종료.** **근무 종료** 를 누르면 화면이 바로 `online displays` 에서 사라지고, 근무일지에 "🥽 야투경 벗음", 화면 잠자기 방지도 풀린다.
 6. **다른 근무 형태.** **화면은 꺼져도 맥은 깨어 있음** 으로 근무를 서면 가상 화면이 없고 야투경 항목도 보이지 않는다.

@@ -215,6 +215,9 @@ struct DutyMenu: View {
             Toggle(L10n.t("야투경: 덮개 닫아도 화면 유지 (실험적)", "Night vision: keep a virtual screen while the lid is closed (experimental)",
                           "夜视仪：合盖时保留虚拟屏幕（实验性）"), isOn: $duty.nightVision)
                 .disabled(!duty.nightVisionAvailable)
+            if let status = duty.nightVisionStatus {
+                Text(status)
+            }
             if duty.nightVisionAvailable && duty.nightVision {
                 Text(L10n.t("스크린샷은 찍는 쪽(터미널·sshd)에 화면 기록 권한이 필요해요", "Screenshots need Screen Recording permission for the capturing app (terminal, sshd)",
                             "截屏需要为截屏方（终端、sshd）开启屏幕录制权限"))

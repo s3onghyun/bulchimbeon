@@ -147,6 +147,10 @@ final class DutyController: ObservableObject {
     var pose: Sprites.Pose { demoPose ?? NightVisionPolicy.pose(engine.pose(at: Date()), active: virtualDisplay.isActive) }
 
     var nightVisionAvailable: Bool { VirtualDisplay.isSupported && !nightVisionFailed }
+    /// 메뉴 토글 아래 야투경 상태 한 줄 (이 macOS 에 없으면 nil)
+    var nightVisionStatus: String? {
+        VirtualDisplay.isSupported ? NightVisionPolicy.statusLine(enabled: nightVision, active: virtualDisplay.isActive, failed: nightVisionFailed) : nil
+    }
 
     var currentSpeech: String? {
         if let localSpeech, Date() < localSpeech.until { return localSpeech.text }

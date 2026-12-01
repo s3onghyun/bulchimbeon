@@ -242,6 +242,44 @@ import Testing
         }
     }
 
+    @Test func nightVisionStatusLine() {
+        #expect(NightVisionPolicy.statusLine(enabled: false, active: false, failed: false) == nil)
+        let standby = NightVisionPolicy.statusLine(enabled: true, active: false, failed: false)
+        let wearing = NightVisionPolicy.statusLine(enabled: true, active: true, failed: false)
+        let failed = NightVisionPolicy.statusLine(enabled: true, active: false, failed: true)
+        #expect(Set([standby, wearing, failed]).count == 3)
+        #expect(wearing?.contains("1920×1080") == true)
+        #expect(NightVisionPolicy.statusLine(enabled: false, active: false, failed: true) == failed, "실패는 늘 알린다")
+    }
+
+    /// 야투경 중에도 순찰병은 걷는다: 조금 느리게, 몇 걸음씩, 멈추면 좌우를 살피고 렌즈가 반짝
+    @Test func patrolGaitKeepsWalkingWithNightVision() {
+        #expect(PatrolGait(.duty) == .march)
+        #expect(PatrolGait(NightVisionPolicy.pose(.duty, active: true)) == .prowl)
+        for pose in Sprites.Pose.allCases where pose != .duty && pose != .nightVision {
+            #expect(PatrolGait(pose) == nil, "\(pose) 는 걷지 않는다")
+        }
+        #expect(PatrolGait.prowl.speed < PatrolGait.march.speed)
+        #expect(PatrolGait.march.target(from: 100, toward: 1000) == 1000)
+        #expect(PatrolGait.prowl.target(from: 100, toward: 1000) == 340)
+        #expect(PatrolGait.prowl.target(from: 900, toward: 24) == 660)
+        #expect(PatrolGait.prowl.target(from: 900, toward: 1000) == 1000, "끝을 넘지 않는다")
+        #expect(PatrolGait.march.lookFrames(theme: .default).isEmpty)
+
+        for theme in UniformTheme.all {
+            let walk = PatrolGait.prowl.walkFrames(theme: theme)
+            let goggles = Sprites.frames(.nightVision, theme: theme)[0]
+            #expect(walk.count == 2 && walk[0] != walk[1], "\(theme.id): 걷기 2프레임")
+            for frame in walk {
+                #expect(frame.width == 16 && frame.height == 16)
+                #expect(Array(frame.rows.prefix(14)) == Array(goggles.rows.prefix(14)), "\(theme.id): 야투경 쓴 채로 걷는다")
+            }
+            let look = PatrolGait.prowl.lookFrames(theme: theme)
+            #expect(look.contains(goggles) && look.contains(goggles.mirrored()), "\(theme.id): 좌우를 살핀다")
+            #expect(look.contains(Sprites.frames(.nightVision, theme: theme)[3]), "\(theme.id): 렌즈 반짝")
+        }
+    }
+
     @Test func lidModeRoundTrip() {
         var engine = DutyEngine(mode: .lid, now: t0)
         #expect(engine.startTimed(seconds: nil, label: "무기한", now: t0).last == .enableLid)

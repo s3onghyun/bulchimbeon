@@ -172,6 +172,10 @@ public enum Sprites {
 
     static let nightVisionGlint = nightVision.placing(PixelSprite(["W"]), x: 3, y: 6).placing(PixelSprite(["W"]), x: 9, y: 6)
 
+    // 야투경 쓰고 순찰 (화면 위 순찰병 전용, `PatrolGait.prowl`): 순찰 걸음과 같은 다리
+    static let nightWalkA = PixelSprite(Array(nightVision.rows.prefix(14)) + Array(walkA.rows.suffix(2)))
+    static let nightWalkB = PixelSprite(Array(nightVision.rows.prefix(14)) + Array(walkB.rows.suffix(2)))
+
     static let dutyDark = PixelSprite(helmet + face(eyes: eyesFront) + [
         "...KUUUuUUUK....",
         "..KSUUUuUUUSKL..",
