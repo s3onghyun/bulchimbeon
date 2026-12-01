@@ -60,8 +60,11 @@ Run the last line only if `command -v brew` printed a path.
   ```sh
   osascript -e 'quit app "Bulchimbeon"'
   brew update
-  brew upgrade --cask bulchimbeon
+  brew upgrade --cask s3onghyun/tap/bulchimbeon
   ```
+
+  If Homebrew says `Refusing to load cask s3onghyun/tap/bulchimbeon from untrusted tap`, run `brew trust s3onghyun/tap`
+  once (Homebrew 6.0+) and upgrade again.
 
   Then go to M5.
 - The app exists but `brew list` prints nothing (or there is no Homebrew): installed from the zip. Ask the person
@@ -80,6 +83,7 @@ curl -fsSLI -o /dev/null -w '%{url_effective}\n' https://github.com/s3onghyun/bu
 
 ```sh
 brew update
+brew trust s3onghyun/tap        # once (Homebrew 6.0+)
 brew install --cask s3onghyun/tap/bulchimbeon
 defaults read /Applications/Bulchimbeon.app/Contents/Info CFBundleShortVersionString
 ```
@@ -263,6 +267,7 @@ command -v brew
 **Homebrew on Linux** (if `brew` exists; no root):
 
 ```sh
+brew trust s3onghyun/tap        # once (Homebrew 6.0+)
 brew install s3onghyun/tap/bulchimbeon-linux
 brew services start bulchimbeon-linux
 ```

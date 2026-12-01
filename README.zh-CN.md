@@ -18,7 +18,7 @@
 
 ## 快速开始
 
-安装：`brew install --cask s3onghyun/tap/bulchimbeon` —— 或[下载最新的 macOS zip](https://github.com/s3onghyun/bulchimbeon/releases) 并移动到 `/Applications`。
+安装：先运行一次 `brew trust s3onghyun/tap`（Homebrew 6.0 及以上），再运行 `brew install --cask s3onghyun/tap/bulchimbeon` —— 或[下载最新的 macOS zip](https://github.com/s3onghyun/bulchimbeon/releases) 并移动到 `/Applications`。
 
 **首次启动：** 从 0.12.6 起，应用使用 Developer ID 签名并经过 Apple 公证，可以直接打开。macOS 最多会询问一次是否打开
 从互联网下载的应用，点击 **打开** 即可。询问 Bulchimbeon 能否发送通知时请允许，之后通知以 Bulchimbeon 自己的名义显示。
@@ -168,11 +168,15 @@ Bulchimbeon **只在代理干活时**保持唤醒，干完了自动换岗。
 ## 安装
 
 ```bash
+brew trust s3onghyun/tap        # 只需一次（Homebrew 6.0 及以上）
 brew install --cask s3onghyun/tap/bulchimbeon
 
 # 更新 —— Homebrew 自动更新间隔较长，请先更新 tap
-brew update && brew upgrade --cask bulchimbeon
+brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon
 ```
+
+从 Homebrew 6.0 起，非官方 tap 必须先 trust 才能使用。如果你在那之前安装，请运行一次 `brew trust s3onghyun/tap`；
+否则 `brew upgrade` 会悄悄跳过本应用，`brew upgrade --cask bulchimbeon` 会报 "untrusted tap" 错误。
 
 需要 macOS 13 及以上，通用二进制（Apple Silicon 与 Intel）。
 

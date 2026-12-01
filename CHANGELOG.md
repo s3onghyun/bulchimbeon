@@ -5,6 +5,10 @@
 
 ## 다음 버전
 
+- Homebrew 6.0+ tap trust: macOS 앱의 업데이트 버튼과 리눅스 업데이트 안내가 tap 이 붙은 정식 이름 (`brew upgrade --cask s3onghyun/tap/bulchimbeon`,
+  `brew upgrade s3onghyun/tap/bulchimbeon-linux`) 을 쓴다. 짧은 이름은 trust 안 된 tap 에서 "untrusted tap" 으로 거부된다.
+  README 와 설치 안내에 `brew trust s3onghyun/tap` (한 번만) 을 넣었다
+
 ## 0.12.7 — 2026-12-01
 
 - 기능 (실험적): 🥽 야투경. 근무 형태가 덮개일 때 메뉴의 "야투경: 덮개 닫아도 화면 유지 (실험적)" 을 켜면, 덮개 근무가

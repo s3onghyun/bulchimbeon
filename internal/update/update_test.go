@@ -220,7 +220,7 @@ func TestInstructions(t *testing.T) {
 		{InstallRPM, "amd64", []string{"Run: sudo dnf install ./bulchimbeon-0.11.0-1.x86_64.rpm (download it from the release page)", notes}},
 		{InstallRPM, "arm64", []string{"Run: sudo dnf install ./bulchimbeon-0.11.0-1.aarch64.rpm (download it from the release page)", notes}},
 		{InstallAUR, "amd64", []string{"Run: yay -Syu bulchimbeon-bin (or your AUR helper)", notes}},
-		{InstallHomebrew, "arm64", []string{"Run: brew update && brew upgrade bulchimbeon-linux", notes}},
+		{InstallHomebrew, "arm64", []string{"Run: brew update && brew upgrade s3onghyun/tap/bulchimbeon-linux", notes}},
 		{InstallManual, "amd64", []string{"Download the tarball from the release page, unpack it and run ./install-linux.sh", notes}},
 		// no package for this architecture: the release page
 		{InstallDeb, "riscv64", []string{"Download the tarball from the release page, unpack it and run ./install-linux.sh", notes}},

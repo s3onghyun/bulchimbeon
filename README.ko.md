@@ -14,7 +14,7 @@
 
 ## 바로 시작하기
 
-설치: `brew install --cask s3onghyun/tap/bulchimbeon` — 또는 [최신 macOS zip을 내려받아](https://github.com/s3onghyun/bulchimbeon/releases) `/Applications`로 옮긴다.
+설치: 한 번만 `brew trust s3onghyun/tap` (Homebrew 6.0 이상) 후 `brew install --cask s3onghyun/tap/bulchimbeon` — 또는 [최신 macOS zip을 내려받아](https://github.com/s3onghyun/bulchimbeon/releases) `/Applications`로 옮긴다.
 
 **첫 실행:** 0.12.6부터 Developer ID로 서명하고 Apple 공증(notarization)을 받은 앱이라 그냥 열린다. 기껏해야 macOS가
 인터넷에서 내려받은 앱을 열지 한 번 묻는데, **열기**를 누르면 된다. 불침번이 알림을 보내도 되는지 물으면 허용한다. 알림은
@@ -186,11 +186,15 @@ sudo pmset disablesleep 1     # 되돌리는 걸 잊으면 배터리 0%
 ## 설치
 
 ```bash
+brew trust s3onghyun/tap        # 한 번만 (Homebrew 6.0 이상)
 brew install --cask s3onghyun/tap/bulchimbeon
 
 # 업데이트 — tap 을 먼저 새로 받아야 새 버전이 보인다 (Homebrew 자동 갱신 주기가 길다)
-brew update && brew upgrade --cask bulchimbeon
+brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon
 ```
+
+Homebrew 6.0 부터 Homebrew 공식이 아닌 tap 은 trust 해야 쓸 수 있습니다. 그 전에 설치했다면 한 번만 `brew trust s3onghyun/tap` 을 실행하세요.
+하지 않으면 `brew upgrade` 는 이 앱을 말없이 건너뛰고, `brew upgrade --cask bulchimbeon` 은 "untrusted tap" 에러를 냅니다.
 
 또는 [Releases](https://github.com/s3onghyun/bulchimbeon/releases) 에서 zip 을 받아 `/Applications` 로 옮긴다. (macOS 13+, Apple Silicon·Intel universal)
 
@@ -211,14 +215,14 @@ shasum -a 256 -c Bulchimbeon-<버전>.zip.sha256
 **릴리스 노트 보기** 가 보이고, 심각한 버그를 고친 릴리스에는 **(권장: 중요 수정)** 이 붙는다.
 업데이트를 누르고 확인하기 전에는 아무것도 내려받거나 설치하지 않는다.
 
-- **Homebrew 로 설치했으면:** 터미널이 열려 `brew update && brew upgrade --cask bulchimbeon` 을 눈앞에서 실행하고,
+- **Homebrew 로 설치했으면:** 터미널이 열려 `brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon` 을 눈앞에서 실행하고,
   끝나면 앱을 다시 연다.
 - **zip 으로 설치했으면:** 그 릴리스의 `Bulchimbeon-X.Y.Z.zip` 과 `.sha256` 을 받아 체크섬을 맞춰 보고, 새 앱의 코드 서명이
   올바른지, 지금 앱과 서명 식별자·팀이 같은지, hardened runtime 인지, 권한 바로 그 버전인지 확인한다. 그다음에만 앱을 바꾸고
   다시 시작하며, 하던 근무는 이어진다. 어느 단계든 실패하면 설치된 앱은 그대로 두고 릴리스 페이지를 안내한다.
   앱은 `/Applications` 처럼 쓸 수 있는 폴더에 있어야 한다.
 - **리눅스:** 알림만 한다. `bulchimbeon status`, 트레이 메뉴, `bulchimbeon doctor` 가 설치한 방법에 맞는 명령
-  (`brew upgrade bulchimbeon-linux`, `sudo apt install ./….deb`, `sudo dnf install ./….rpm`, `yay -Syu bulchimbeon-bin`,
+  (`brew upgrade s3onghyun/tap/bulchimbeon-linux`, `sudo apt install ./….deb`, `sudo dnf install ./….rpm`, `yay -Syu bulchimbeon-bin`,
   또는 tarball)과 함께 보여주고, 데몬은 저널에도 한 줄 남긴다.
 
 **개인정보.** 확인은 HTTPS `GET https://api.github.com/repos/s3onghyun/bulchimbeon/releases/latest` 한 번이고, 하루에 한 번까지다.
@@ -351,9 +355,10 @@ PR 마다 CI 에서 통과해야 합니다. Ubuntu 24.04 (systemd 255)에서 확
 
 ### 설치
 
-[리눅스용 Homebrew](https://docs.brew.sh/Homebrew-on-Linux)로 (root 불필요, `brew upgrade` 로 새 버전):
+[리눅스용 Homebrew](https://docs.brew.sh/Homebrew-on-Linux)로 (root 불필요, tap 을 trust 했으면 `brew upgrade` 로 새 버전):
 
 ```bash
+brew trust s3onghyun/tap        # 한 번만 (Homebrew 6.0 이상)
 brew install s3onghyun/tap/bulchimbeon-linux
 brew services start bulchimbeon-linux    # systemd 사용자 유닛, 로그인하면 시작
 ```

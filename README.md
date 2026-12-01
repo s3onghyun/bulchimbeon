@@ -18,7 +18,7 @@ A pixel-art private takes that shift for your Mac.
 
 ## Start here
 
-Install: `brew install --cask s3onghyun/tap/bulchimbeon` — or [download the latest macOS zip](https://github.com/s3onghyun/bulchimbeon/releases) and move it to `/Applications`.
+Install: `brew trust s3onghyun/tap` once (Homebrew 6.0+), then `brew install --cask s3onghyun/tap/bulchimbeon` — or [download the latest macOS zip](https://github.com/s3onghyun/bulchimbeon/releases) and move it to `/Applications`.
 
 **First launch:** from 0.12.6 the app is signed with a Developer ID and notarized by Apple, so it just opens.
 At most, macOS asks once whether to open an app downloaded from the internet: click **Open**. When it asks whether
@@ -193,11 +193,15 @@ or would rather have a private on watch.
 ## Install
 
 ```bash
+brew trust s3onghyun/tap        # once (Homebrew 6.0+)
 brew install --cask s3onghyun/tap/bulchimbeon
 
 # Update — refresh the tap first, Homebrew's auto-update interval is long
-brew update && brew upgrade --cask bulchimbeon
+brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon
 ```
+
+Since Homebrew 6.0, non-official taps must be trusted. If you installed before that, run `brew trust s3onghyun/tap` once;
+otherwise `brew upgrade` silently skips this app and `brew upgrade --cask bulchimbeon` fails with "untrusted tap".
 
 Or download the zip from [Releases](https://github.com/s3onghyun/bulchimbeon/releases) and move it to `/Applications`.
 macOS 13+, universal (Apple Silicon and Intel).
@@ -219,7 +223,7 @@ Once a day the app (and the Linux daemon) asks GitHub whether a newer release is
 **New version X.Y.Z — Update** and **Release notes**; a release that fixes a serious bug is marked
 **(recommended: important fix)**. Nothing is downloaded or installed until you click Update and confirm.
 
-- **Installed with Homebrew:** Terminal opens and runs `brew update && brew upgrade --cask bulchimbeon` in plain
+- **Installed with Homebrew:** Terminal opens and runs `brew update && brew upgrade --cask s3onghyun/tap/bulchimbeon` in plain
   sight, then reopens the app.
 - **Installed from the zip:** the app downloads `Bulchimbeon-X.Y.Z.zip` and its `.sha256` from that release, checks
   the checksum, and checks that the new app's code signature is valid, has the same signing identifier and team as
@@ -227,7 +231,7 @@ Once a day the app (and the Linux daemon) asks GitHub whether a newer release is
   restart; the current watch carries on. If any step fails, the installed app is left as it was and the release page
   is offered instead. The app must sit in a folder you can write to, such as `/Applications`.
 - **Linux:** notify only. `bulchimbeon status`, the tray menu and `bulchimbeon doctor` show the update with the
-  command for how you installed it (`brew upgrade bulchimbeon-linux`, `sudo apt install ./….deb`,
+  command for how you installed it (`brew upgrade s3onghyun/tap/bulchimbeon-linux`, `sudo apt install ./….deb`,
   `sudo dnf install ./….rpm`, `yay -Syu bulchimbeon-bin`, or the tarball), and the daemon notes it in the journal.
 
 **Privacy.** The check is a single HTTPS `GET https://api.github.com/repos/s3onghyun/bulchimbeon/releases/latest`,
@@ -306,9 +310,10 @@ with your desktop's own inhibitor, or with logind's when there is no desktop ([b
 
 ### Install
 
-With [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) (no root; `brew upgrade` brings new versions):
+With [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) (no root; `brew upgrade` brings new versions once the tap is trusted):
 
 ```bash
+brew trust s3onghyun/tap        # once (Homebrew 6.0+)
 brew install s3onghyun/tap/bulchimbeon-linux
 brew services start bulchimbeon-linux    # systemd user unit, started at login
 ```
