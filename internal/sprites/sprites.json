@@ -2,13 +2,13 @@
   "size": 16,
   "frameSeconds": 0.5,
   "transparent": ".",
-  "poses": ["sleeping", "standby", "duty", "salute", "patrol", "heat"],
+  "poses": ["sleeping", "standby", "duty", "salute", "patrol", "heat", "nightVision"],
   "themes": [
     {
       "id": "default",
       "name": {"ko": "기본 전투복", "en": "Standard", "zh": "标准"},
-      "palette": {"B": "#2F2A2A", "H": "#5E7140", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#6E8048", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "h": "#8AA05C", "u": "#4F5E33", "y": "#FFF4B0"},
-      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11]},
+      "palette": {"B": "#2F2A2A", "G": "#7CFF6B", "H": "#5E7140", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#6E8048", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "g": "#2FA84F", "h": "#8AA05C", "u": "#4F5E33", "y": "#FFF4B0"},
+      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11], "nightVision": [12, 12, 12, 13]},
       "frames": [
         [
           "....KKKKKKK..ZZZ",
@@ -225,14 +225,50 @@
           "...KUUUuUUUK....",
           "...KUUKKKUUK....",
           "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KhHHHHHHHHK...",
+          "..KHHHHLHHHHK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KGKGKKKGKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUUUuUUUK....",
+          "..KSUUUuUUUSK...",
+          "...KUUUuUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KhHHHHHHHHK...",
+          "..KHHHHLHHHHK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KWKGKKKWKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUUUuUUUK....",
+          "..KSUUUuUUUSK...",
+          "...KUUUuUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
         ]
       ]
     },
     {
       "id": "navy",
       "name": {"ko": "네이비", "en": "Navy", "zh": "海蓝"},
-      "palette": {"A": "#E8EDF4", "B": "#1C1B22", "H": "#3A5288", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#3F5C93", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "h": "#5C76AD", "u": "#2C4470", "y": "#FFF4B0"},
-      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11]},
+      "palette": {"A": "#E8EDF4", "B": "#1C1B22", "G": "#7CFF6B", "H": "#3A5288", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#3F5C93", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "g": "#2FA84F", "h": "#5C76AD", "u": "#2C4470", "y": "#FFF4B0"},
+      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11], "nightVision": [12, 12, 12, 13]},
       "frames": [
         [
           "....KKKKKKK..ZZZ",
@@ -449,14 +485,50 @@
           "...KUUUuUUUK....",
           "...KUUKKKUUK....",
           "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KhHHHHHHHHK...",
+          "..KAAAAAAAAAK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KGKGKKKGKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUUUuUUUK....",
+          "..KSUUUuUUUSK...",
+          "...KUUUuUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KhHHHHHHHHK...",
+          "..KAAAAAAAAAK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KWKGKKKWKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUUUuUUUK....",
+          "..KSUUUuUUUSK...",
+          "...KUUUuUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
         ]
       ]
     },
     {
       "id": "arctic",
       "name": {"ko": "설원", "en": "Arctic", "zh": "雪地"},
-      "palette": {"A": "#B4C2CE", "B": "#56606B", "H": "#E3E9EE", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#D5DDE4", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "h": "#FFFFFF", "u": "#A5B2BE", "y": "#FFF4B0"},
-      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11]},
+      "palette": {"A": "#B4C2CE", "B": "#56606B", "G": "#7CFF6B", "H": "#E3E9EE", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#D5DDE4", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "g": "#2FA84F", "h": "#FFFFFF", "u": "#A5B2BE", "y": "#FFF4B0"},
+      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11], "nightVision": [12, 12, 12, 13]},
       "frames": [
         [
           "....KKKKKKK..ZZZ",
@@ -673,14 +745,50 @@
           "...KUAUuUUUK....",
           "...KUUKKKUUK....",
           "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KhHHAHHHAHK...",
+          "..KHAHHLAHHHK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KGKGKKKGKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUAUuUUUK....",
+          "..KSUUUuUAUSK...",
+          "...KUAUuUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KhHHAHHHAHK...",
+          "..KHAHHLAHHHK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KWKGKKKWKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUAUuUUUK....",
+          "..KSUUUuUAUSK...",
+          "...KUAUuUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
         ]
       ]
     },
     {
       "id": "desert",
       "name": {"ko": "사막", "en": "Desert", "zh": "沙漠"},
-      "palette": {"A": "#8A6A3C", "B": "#5C4630", "H": "#C9A66B", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#B8915A", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "h": "#D9BE8F", "u": "#8F6F3F", "y": "#FFF4B0"},
-      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11]},
+      "palette": {"A": "#8A6A3C", "B": "#5C4630", "G": "#7CFF6B", "H": "#C9A66B", "K": "#2A2330", "L": "#9A9A9A", "M": "#C0504D", "P": "#FF9E9E", "S": "#FFDDBE", "U": "#B8915A", "W": "#FFFFFF", "Y": "#FFE66B", "Z": "#9DB8FF", "g": "#2FA84F", "h": "#D9BE8F", "u": "#8F6F3F", "y": "#FFF4B0"},
+      "poseFrames": {"sleeping": [0, 0, 1, 1], "standby": [2, 2, 2, 3, 3, 3], "duty": [4, 4, 4, 5], "salute": [6, 6, 7, 7], "patrol": [8, 9], "heat": [10, 11], "nightVision": [12, 12, 12, 13]},
       "frames": [
         [
           "....KKKKKKK..ZZZ",
@@ -890,6 +998,42 @@
           "..KSSSSSSSSSK...",
           "..KSKKSSSKKSKZ..",
           ".ZKPSSSKSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUAUuUUUK....",
+          "..KSUUUuUUUSK...",
+          "...KUUUAUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KAHHHHHAHHK...",
+          "..KHHHHLAHHHK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KGKGKKKGKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
+          "...KSSSSSSSK....",
+          "....KKKKKKK.....",
+          "...KUAUuUUUK....",
+          "..KSUUUuUUUSK...",
+          "...KUUUAUUUK....",
+          "...KUUKKKUUK....",
+          "...KBBK.KBBK...."
+        ],
+        [
+          "....KKKKKKK.....",
+          "...KhhHHHHHK....",
+          "..KAHHHHHAHHK...",
+          "..KHHHHLAHHHK...",
+          ".KKKKKKKKKKKKK..",
+          "..KKKKKKKKKKK...",
+          "..KWKGKKKWKGK...",
+          "..KgKgKKKgKgK...",
+          "..KPSSSMSSSPK...",
           "...KSSSSSSSK....",
           "....KKKKKKK.....",
           "...KUAUuUUUK....",

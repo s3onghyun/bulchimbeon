@@ -24,6 +24,7 @@
 | `patrolScale` | 정수 | `2` · `3` | `2` | 이등병 크기 |
 | `uniformTheme` | 문자열 | `default` · `navy` · `arctic` · `desert` (테마 id) | `default` | 🧥 군복 |
 | `checkForUpdates` | 불리언 | `true` · `false` | `true` | 새 버전 확인 (하루 한 번) |
+| `nightVision` | 불리언 | `true` · `false` | `false` | 근무 형태가 덮개일 때 ▸ 야투경: 덮개 닫아도 화면 유지 (실험적) |
 
 ```bash
 defaults write io.github.s3onghyun.bulchimbeon customAgents -array goose amp
@@ -34,6 +35,8 @@ defaults write io.github.s3onghyun.bulchimbeon checkForUpdates -bool false   # �
 `checkForUpdates` 가 켜져 있으면 하루 한 번까지 GitHub 에 최신 릴리스만 묻는다 (README "업데이트"). 끄면 묻지 않고, 이미 알던 새 버전도 메뉴에서 감춘다.
 
 앱 언어는 macOS 표준인 앱 도메인 `AppleLanguages` 를 쓴다 (메뉴 **언어 / Language**).
+
+`nightVision` 은 실험 기능이다. 키 이름과 값 형식은 지키지만, macOS 비공개 기능(`CGVirtualDisplay`)을 쓰므로 켜 두어도 그 macOS 에 비공개 클래스가 없으면 메뉴가 비활성이고, 가상 화면을 만들지 못하면 근무일지에 한 줄 남기고 그 앱 세션 동안 메뉴가 비활성이 된 채 근무만 선다.
 
 `uniformTheme` 의 테마 id 는 한 번 출시되면 이름을 바꾸거나 없애지 않는다. 테마는 늘어날 수 있다.
 군복은 사용자가 메뉴에서 고른 것만 입는다 (언어·지역으로 자동 선택하지 않는다). 테마의 색·모양은 약속하지 않는다.
@@ -49,7 +52,7 @@ defaults write io.github.s3onghyun.bulchimbeon checkForUpdates -bool false   # �
 | 적용되는 키 | `batteryFloor`, `agentGraceMinutes`, `agentWatchCountsIdle`, `customAgents`, `checkForUpdates`. 데몬이 5초마다 다시 읽는다 |
 | `uniformTheme` | 트레이 아이콘(`bulchimbeon tray`)의 군복. 트레이의 🧥 군복 메뉴도 이 키를 쓰고, 트레이가 1초마다 다시 읽는다 |
 | `dutyMode` | 저장은 되지만 리눅스 v0.1 은 항상 `system` 으로 근무한다 |
-| `patrolEnabled`, `patrolScale` | macOS 전용. `config set` 이 거부한다 |
+| `patrolEnabled`, `patrolScale`, `nightVision` | macOS 전용. `config set` 이 거부한다 |
 | `language` | 리눅스 전용 (`AppleLanguages` 대신): `system`(기본, `LANGUAGE`·`LC_ALL`·`LC_MESSAGES`·`LANG` 을 따름) · `ko` · `en` · `zh` (중국어 간체) |
 | `xfceKeepAwake` | 리눅스 전용, `true`·`false`(기본). `true` 면 XFCE 에서 근무 중 `org.freedesktop.PowerManagement` 절전 억제를 잡아 자동 절전을 막는다. 대신 xfce4-power-manager 가 화면을 켜 두고 잠그지 않는다. 데몬이 5초마다 다시 읽는다 |
 

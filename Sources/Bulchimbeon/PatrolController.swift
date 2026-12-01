@@ -133,7 +133,7 @@ final class PatrolController: ObservableObject {
             walk(from: x, to: facingRight ? maxX : margin)
         case .standby where abs(x - cornerX) > 1:
             walk(from: x, to: cornerX) // 대기 위치(오른쪽 구석)로 걸어간 뒤 두리번
-        case .standby, .salute, .patrol, .sleeping, .heat:
+        case .standby, .salute, .patrol, .sleeping, .heat, .nightVision:
             view.stand(at: x, frames: Sprites.frames(pose, theme: view.theme), interval: 0.5)
         }
     }

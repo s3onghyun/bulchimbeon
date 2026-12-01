@@ -1,5 +1,5 @@
 {
-  "publicKeys": ["dutyMode", "batteryFloor", "agentGraceMinutes", "agentWatchCountsIdle", "customAgents", "patrolEnabled", "patrolScale", "uniformTheme", "checkForUpdates"],
+  "publicKeys": ["dutyMode", "batteryFloor", "agentGraceMinutes", "agentWatchCountsIdle", "customAgents", "patrolEnabled", "patrolScale", "uniformTheme", "checkForUpdates", "nightVision"],
   "internalKeys": ["dutyOrder", "dutyOrderUntil", "lidEngagedByUs", "hasSeenWelcome", "simulateHeat", "updateLastCheck", "updateLatestVersion", "updateCriticalBelow"],
   "dutyModes": ["display", "system", "lid"],
   "batteryFloors": [10, 20, 30, 0],

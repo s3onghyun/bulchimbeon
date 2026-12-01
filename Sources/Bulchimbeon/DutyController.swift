@@ -29,10 +29,16 @@ final class DutyController: ObservableObject {
     @Published var batteryFloor: Int {
         didSet { defaults.set(batteryFloor, forKey: Keys.batteryFloor); engine.batteryFloor = batteryFloor }
     }
+    /// 🥽 야투경 (실험적, 기본 꺼짐)
+    @Published var nightVision: Bool {
+        didSet { defaults.set(nightVision, forKey: Keys.nightVision); nightVisionTries = 0; syncNightVision() }
+    }
 
     // 관찰값 (메뉴 표시용)
     @Published private(set) var agents: [AgentKind: Int] = [:]
     @Published private(set) var agentStatus: [AgentKind: AgentActivity.Status] = [:]
+    /// 이번 앱 세션에서 가상 화면 만들기에 실패했으면 야투경 메뉴를 끈다
+    @Published private(set) var nightVisionFailed = false
     @Published private(set) var otherHolders: (display: [String], system: [String]) = ([], [])
     @Published private(set) var battery: BatteryStatus?
     @Published private(set) var now = Date()
@@ -61,11 +67,17 @@ final class DutyController: ObservableObject {
         static let simulateHeat = SettingsKey.simulateHeat.rawValue
         static let countIdleSessions = SettingsKey.agentWatchCountsIdle.rawValue
         static let graceMinutes = SettingsKey.agentGraceMinutes.rawValue
+        static let nightVision = SettingsKey.nightVision.rawValue
     }
 
     private let defaults = UserDefaults.standard
     private let log = DutyLog(fileURL: DutyLog.defaultFileURL)
     private let assertion = PowerAssertion()
+    private let virtualDisplay = VirtualDisplay()
+    /// 가상 화면이 떠 있는 동안 화면 잠자기도 막는다. 유휴 화면 잠자기에 가상 화면도 꺼지면 캡처가 검게 나온다
+    private let displayAssertion = PowerAssertion()
+    /// 이번 야투경 근무에서 화면을 만든 횟수. 처음 한 번 + macOS 가 거둔 뒤 한 번만 다시 만든다
+    private var nightVisionTries = 0
     private let notifier = Notifier()
     /// 엔진 밖의 말풍선 (인수인계 보고, 데모)
     private var localSpeech: (text: String, until: Date)?
@@ -98,6 +110,7 @@ final class DutyController: ObservableObject {
         batteryFloor = floor
         graceMinutes = grace
         countIdleSessions = countIdle
+        nightVision = defaults.object(forKey: Keys.nightVision) as? Bool ?? SettingsValues.defaultNightVision
         engine = DutyEngine(mode: DutyMode(rawValue: defaults.string(forKey: Keys.mode) ?? "") ?? .system,
                             batteryFloor: floor, countIdleSessions: countIdle, graceMinutes: grace,
                             lidSleepDisabled: lidDisabled, lidEngagedByUs: lidByUs, now: Date())
@@ -131,7 +144,9 @@ final class DutyController: ObservableObject {
 
     // MARK: - 메뉴 표시
 
-    var pose: Sprites.Pose { demoPose ?? engine.pose(at: Date()) }
+    var pose: Sprites.Pose { demoPose ?? NightVisionPolicy.pose(engine.pose(at: Date()), active: virtualDisplay.isActive) }
+
+    var nightVisionAvailable: Bool { VirtualDisplay.isSupported && !nightVisionFailed }
 
     var currentSpeech: String? {
         if let localSpeech, Date() < localSpeech.until { return localSpeech.text }
@@ -252,6 +267,38 @@ final class DutyController: ObservableObject {
             }
         }
         persist()
+        syncNightVision()
+    }
+
+    /// 엔진 상태에 맞춰 야투경 가상 화면을 띄우거나 내린다. 실패해도 근무는 그대로 선다.
+    private func syncNightVision() {
+        guard NightVisionPolicy.shouldHold(enabled: nightVision, engine: engine) else {
+            nightVisionTries = 0
+            guard virtualDisplay.isActive else { return }
+            virtualDisplay.stop()
+            displayAssertion.release()
+            writeLog(L10n.t("🥽 야투경 벗음 — 가상 화면 내림", "🥽 Night vision off — virtual screen removed", "🥽 摘下夜视仪 — 已移除虚拟屏幕"))
+            return
+        }
+        guard !virtualDisplay.isActive, !nightVisionFailed, nightVisionTries < 2 else { return }
+        nightVisionTries += 1
+        let started = virtualDisplay.start {
+            MainActor.assumeIsolated {
+                let controller = DutyController.shared
+                controller.displayAssertion.release()
+                controller.writeLog(L10n.t("⚠️ 야투경 벗겨짐 — macOS 가 가상 화면을 거둠", "⚠️ Night vision lost — macOS removed the virtual screen",
+                                           "⚠️ 夜视仪脱落 — macOS 移除了虚拟屏幕"))
+            }
+        }
+        if started {
+            displayAssertion.acquire(.display, reason: "Bulchimbeon night vision: keeping the virtual screen awake")
+            writeLog(L10n.t("🥽 야투경 착용 — 덮개 닫아도 가상 화면 유지 (1920×1080)", "🥽 Night vision on — virtual screen kept while the lid is closed (1920×1080)",
+                            "🥽 戴上夜视仪 — 合盖时保留虚拟屏幕 (1920×1080)"))
+        } else {
+            nightVisionFailed = true
+            writeLog(L10n.t("⚠️ 야투경 실패 — 가상 화면을 만들지 못함 (근무는 계속)", "⚠️ Night vision failed — could not create the virtual screen (watch continues)",
+                            "⚠️ 夜视仪失败 — 无法创建虚拟屏幕（继续值班）"))
+        }
     }
 
     /// 엔진 상태 중 재시작 후에도 필요한 것을 저장하고, 대사를 갱신한다.
@@ -325,6 +372,8 @@ final class DutyController: ObservableObject {
     /// 앱 종료 시 동기 정리. 덮개 플래그는 반드시 되돌린다.
     func shutdown() {
         assertion.release()
+        virtualDisplay.stop()
+        displayAssertion.release()
         guard engine.lidEngagedByUs else { return }
         // 당직 감시병이 살아 있으면 정지 플래그와 앱 종료 중 먼저 본 쪽으로 5초 안에 원복하므로 기다리지 않는다
         if SystemProbes.lidWatchdogAlive() {

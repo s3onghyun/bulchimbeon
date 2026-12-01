@@ -209,6 +209,39 @@ import Testing
 
     // MARK: 덮개 모드
 
+    /// 🥽 야투경: 덮개 근무가 실제로 선 동안만 (승인 뒤, 전투휴식·대체 근무 아님), 설정이 켜져 있을 때만
+    @Test func nightVisionFollowsActualLidWatch() {
+        var engine = DutyEngine(mode: .lid, now: t0)
+        #expect(!NightVisionPolicy.shouldHold(enabled: true, engine: engine), "근무 전")
+        _ = engine.startTimed(seconds: nil, label: "무기한", now: t0)
+        #expect(!NightVisionPolicy.shouldHold(enabled: true, engine: engine), "관리자 승인 창이 떠 있는 동안은 기다린다")
+        _ = engine.lidEnableResult(.approved, now: t0)
+        #expect(NightVisionPolicy.shouldHold(enabled: true, engine: engine))
+        #expect(!NightVisionPolicy.shouldHold(enabled: false, engine: engine), "기본 꺼짐")
+        _ = engine.stop(now: at(10))
+        #expect(!NightVisionPolicy.shouldHold(enabled: true, engine: engine), "근무 종료")
+
+        var cancelled = DutyEngine(mode: .lid, now: t0)
+        _ = cancelled.startTimed(seconds: nil, label: "무기한", now: t0)
+        _ = cancelled.lidEnableResult(.cancelled, now: t0)
+        #expect(cancelled.isOnDuty && !NightVisionPolicy.shouldHold(enabled: true, engine: cancelled), "시스템 근무로 대체")
+
+        // 밖에서 이미 끈 덮개 잠자기는 승인 없이 그대로 쓴다 (예: 상시 덮개 닫힘 운용)
+        var external = DutyEngine(mode: .lid, lidSleepDisabled: true, now: t0)
+        _ = external.startTimed(seconds: nil, label: "무기한", now: t0)
+        #expect(NightVisionPolicy.shouldHold(enabled: true, engine: external))
+        #expect(!NightVisionPolicy.shouldHold(enabled: true, onDuty: true, resting: true, mode: .lid, lidSleepDisabled: true), "전투휴식")
+        #expect(!NightVisionPolicy.shouldHold(enabled: true, onDuty: true, resting: false, mode: .display, lidSleepDisabled: true))
+    }
+
+    @Test func nightVisionPoseOnlyReplacesDuty() {
+        #expect(NightVisionPolicy.pose(.duty, active: true) == .nightVision)
+        #expect(NightVisionPolicy.pose(.duty, active: false) == .duty)
+        for pose in Sprites.Pose.allCases where pose != .duty {
+            #expect(NightVisionPolicy.pose(pose, active: true) == pose)
+        }
+    }
+
     @Test func lidModeRoundTrip() {
         var engine = DutyEngine(mode: .lid, now: t0)
         #expect(engine.startTimed(seconds: nil, label: "무기한", now: t0).last == .enableLid)
