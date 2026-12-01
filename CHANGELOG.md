@@ -5,9 +5,14 @@
 
 ## 다음 버전
 
+## 0.12.8 — 2026-12-01
+
+- 수정: 야투경을 쓰면 화면 위 순찰병이 서 있기로 떨어지던 문제를 고쳤다. 야투경을 쓴 순찰병은 근무 때보다 느리게(30pt/s) 걷다가
+  240pt 쯤마다 멈춰 좌우를 살피고(렌즈 반짝) 화면 끝에서 돌아선다. 메뉴의 야투경 토글 아래에 상태 한 줄(대기 중 / 착용 중 /
+  이번 실행에서 가상 화면을 만들지 못함)을 보인다 (#103)
 - Homebrew 6.0+ tap trust: macOS 앱의 업데이트 버튼과 리눅스 업데이트 안내가 tap 이 붙은 정식 이름 (`brew upgrade --cask s3onghyun/tap/bulchimbeon`,
   `brew upgrade s3onghyun/tap/bulchimbeon-linux`) 을 쓴다. 짧은 이름은 trust 안 된 tap 에서 "untrusted tap" 으로 거부된다.
-  README 와 설치 안내에 `brew trust s3onghyun/tap` (한 번만) 을 넣었다
+  README 와 설치 안내에 `brew trust s3onghyun/tap` (한 번만) 을 넣었다 (#102)
 
 ## 0.12.7 — 2026-12-01
 
