@@ -37,7 +37,7 @@
 
 </details>
 
-**지원 에이전트:** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode (사용자 지정 에이전트도 가능).
+**지원 에이전트:** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode · Grok (사용자 지정 에이전트도 가능).
 
 ### AI 에이전트로 설치하기
 
@@ -151,7 +151,7 @@ sudo pmset disablesleep 1     # 되돌리는 걸 잊으면 배터리 0%
 
 | 기능 | 설명 |
 |------|------|
-| 🤖 에이전트 근무 (자동 교대) | Claude Code · Codex · Gemini CLI · Cursor · Copilot CLI · Aider · OpenCode 감지 (+사용자 지정). **열려만 있는 세션은 세지 않고 실제로 일할 때만 근무**, 조용해지고 5분 뒤 교대 → 있으면 근무 투입, 모두 끝나면 교대 알림 |
+| 🤖 에이전트 근무 (자동 교대) | Claude Code · Codex · Gemini CLI · Cursor · Copilot CLI · Aider · OpenCode · Grok 감지 (+사용자 지정). **열려만 있는 세션은 세지 않고 실제로 일할 때만 근무**, 조용해지고 5분 뒤 교대 → 있으면 근무 투입, 모두 끝나면 교대 알림 |
 | 🪖 근무 서기 | 30분 / 1시간 / 2시간 / 4시간 / 무기한 |
 | 근무 형태 | 화면 켜둠 (`caffeinate -d`) · 화면은 꺼져도 맥은 깨어 있음 (`caffeinate -i`) · **덮개 닫아도 깨어 있음** (관리자 권한) — 셋 다 메뉴에 바로 있어 한 번에 바꿈 |
 | 🥽 야투경 (실험적) | 기본 꺼짐. 덮개 근무 중 1920×1080 가상 화면을 띄워 덮개를 닫아도 창이 살아 있고 스크린샷이 되며, 이등병이 야투경을 씀. **실험 기능: macOS 비공개 기능(`CGVirtualDisplay`)을 써서 다음 macOS 에서 안 될 수 있고, 메뉴나 `defaults write io.github.s3onghyun.bulchimbeon nightVision -bool false` 로 언제든 끌 수 있음**. 캡처는 찍는 쪽 앱에 화면 기록 권한이 따로 필요 |
@@ -282,8 +282,9 @@ git tag vX.Y.Z && git push origin vX.Y.Z   # → Release 워크플로가 빌드�
 | npm 전역 설치 | `node /opt/homebrew/bin/claude` | 스크립트 이름 |
 | npx·패키지 경로 실행 | `node .../@anthropic-ai/claude-code/cli.js` | 패키지 경로 |
 | bun·deno | `bun .../@google/gemini-cli/...` | 패키지 경로 |
+| Grok | 실행 파일 `~/.grok/bin/grok-1.0.98` (이름 `grok-<version>`), `argv[0]` 은 `grok` | `argv[0]`=`grok` 또는 설치 경로 |
 
-지원: Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode
+지원: Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode · Grok
 
 **일할 때만 근무.** Claude Code 창을 여러 개 열어 두는 게 보통이라, 열려 있기만 한 세션까지 세면 교대가 영원히 일어나지 않는다.
 그래서 에이전트 자신의 최근 활동이 보일 때만 "작업 중"으로 센다.

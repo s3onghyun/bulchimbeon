@@ -91,6 +91,8 @@ var BuiltIn = []AgentKind{
 	{Kind: Kind{"copilot-cli", "Copilot CLI"}, BinaryNames: []string{"copilot"}, PackageMarkers: []string{"@github/copilot"}},
 	{Kind: Kind{"aider", "Aider"}, BinaryNames: []string{"aider"}},
 	{Kind: Kind{"opencode", "OpenCode"}, BinaryNames: []string{"opencode"}, PackageMarkers: []string{"opencode-ai"}},
+	// native install: the executable is named grok-<version>; argv[0] is the grok symlink
+	{Kind: Kind{"grok", "Grok"}, BinaryNames: []string{"grok"}, PathMarkers: []string{"/.grok/bin/grok-"}},
 }
 
 var (

@@ -78,6 +78,30 @@ import Testing
         #expect(npm?.reason == .argv0)
     }
 
+    // 실측 (2026-12, macOS, grok 1.0.98): proc_pidpath 는 ~/.grok/bin/grok-<version>, argv[0] 은 grok.
+    // 대화형 세션과 `grok -p` 가 같은 모양이다. ~/.local/bin/grok 는 그 바이너리로 가는 심볼릭 링크.
+    @Test func grokNativeInstallAndHeadless() {
+        let versioned = "/Users/me/.grok/bin/grok-1.0.98"
+        let interactive = AgentCatalog.match(proc(versioned, ["grok", "--model", "grok"]))
+        #expect(interactive?.kind.id == "grok")
+        #expect(interactive?.reason == .argv0)
+        let headless = AgentCatalog.match(proc(versioned, ["grok", "-p", "fix the tests"]))
+        #expect(headless?.kind.id == "grok")
+        #expect(headless?.reason == .argv0)
+        let fullPath = AgentCatalog.match(proc(versioned, [versioned]))
+        #expect(fullPath?.kind.id == "grok")
+        #expect(fullPath?.reason == .installPath)
+        let link = AgentCatalog.match(proc("/Users/me/.local/bin/grok", ["grok"]))
+        #expect(link?.kind.id == "grok")
+        #expect(link?.reason == .executableName)
+        // 이름만 비슷한 실행 파일, grokbot URL, grep 패턴은 에이전트가 아니다.
+        #expect(AgentCatalog.match(proc("/usr/local/bin/grokbot", ["grokbot", "https://example.com/grokbot"])) == nil)
+        #expect(AgentCatalog.match(proc("/usr/bin/grep", ["grep", "-i", "grok"])) == nil)
+        #expect(AgentCatalog.match(proc("/opt/homebrew/bin/node",
+            ["node", "-e", "fetch('https://example.com/grokbot')"])) == nil)
+        #expect(AgentCatalog.match(proc("/Users/me/src/grokbot/bin/helper", ["helper"])) == nil)
+    }
+
     @Test func copilotAndOpenCodeLookalikesAreNotAgents() {
         // `node -e` 한 줄이 copilot 이라는 단어만 언급한다 (인라인 실행은 스크립트가 아니다)
         #expect(AgentCatalog.match(proc("/opt/homebrew/bin/node",

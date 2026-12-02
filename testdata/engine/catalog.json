@@ -7,7 +7,8 @@
     {"id": "cursor-agent", "displayName": "Cursor Agent", "binaryNames": ["cursor-agent"], "pathMarkers": [], "packageMarkers": []},
     {"id": "copilot-cli", "displayName": "Copilot CLI", "binaryNames": ["copilot"], "pathMarkers": [], "packageMarkers": ["@github/copilot"]},
     {"id": "aider", "displayName": "Aider", "binaryNames": ["aider"], "pathMarkers": [], "packageMarkers": []},
-    {"id": "opencode", "displayName": "OpenCode", "binaryNames": ["opencode"], "pathMarkers": [], "packageMarkers": ["opencode-ai"]}
+    {"id": "opencode", "displayName": "OpenCode", "binaryNames": ["opencode"], "pathMarkers": [], "packageMarkers": ["opencode-ai"]},
+    {"id": "grok", "displayName": "Grok", "binaryNames": ["grok"], "pathMarkers": ["/.grok/bin/grok-"], "packageMarkers": []}
   ],
   "match": [
     {"name": "macOS native installer: executable named after the version, argv[0] is claude",
@@ -79,7 +80,18 @@
      "kind": "custom:goose", "reason": "executableName"},
     {"name": "custom agent run by node", "exe": "/usr/bin/node", "args": ["node", "/opt/goose/bin/goose"], "custom": ["goose"],
      "kind": "custom:goose", "reason": "script"},
-    {"name": "not configured as a custom agent", "exe": "/usr/local/bin/goose", "args": ["goose"], "kind": null}
+    {"name": "not configured as a custom agent", "exe": "/usr/local/bin/goose", "args": ["goose"], "kind": null},
+    {"name": "Grok native install: versioned executable, argv[0] is grok",
+     "exe": "/Users/me/.grok/bin/grok-1.0.98", "args": ["grok"], "kind": "grok", "reason": "argv0"},
+    {"name": "Grok headless single-turn",
+     "exe": "/Users/me/.grok/bin/grok-1.0.98", "args": ["grok", "-p", "fix the tests"], "kind": "grok", "reason": "argv0"},
+    {"name": "Grok versioned binary launched by full path",
+     "exe": "/Users/me/.grok/bin/grok-1.0.98", "args": ["/Users/me/.grok/bin/grok-1.0.98"],
+     "kind": "grok", "reason": "installPath"},
+    {"name": "Grok symlink path when it is not resolved",
+     "exe": "/Users/me/.local/bin/grok", "args": ["grok"], "kind": "grok", "reason": "executableName"},
+    {"name": "grokbot binary and a grok mention are not Grok",
+     "exe": "/usr/local/bin/grokbot", "args": ["grokbot", "https://example.com/grokbot", "grep grok"], "kind": null}
   ],
   "isCandidate": [
     {"exe": "/Users/me/.local/share/claude/versions/2.1.296", "argv0": "claude", "expect": true},
@@ -88,7 +100,10 @@
     {"exe": "/home/me/.local/share/claude/versions/2.1.300", "argv0": null, "expect": true},
     {"exe": "/usr/bin/node", "argv0": "/usr/local/bin/claude", "expect": true},
     {"exe": "/usr/bin/node", "argv0": "node", "expect": false},
-    {"exe": "/usr/local/bin/goose", "argv0": "goose", "custom": ["goose"], "expect": true}
+    {"exe": "/usr/local/bin/goose", "argv0": "goose", "custom": ["goose"], "expect": true},
+    {"exe": "/Users/me/.grok/bin/grok-1.0.98", "argv0": "grok", "expect": true},
+    {"exe": "/Users/me/.grok/bin/grok-1.0.98", "argv0": null, "expect": true},
+    {"exe": "/usr/local/bin/grokbot", "argv0": "grokbot", "expect": false}
   ],
   "needsFullArguments": [
     {"exe": "/opt/homebrew/bin/node", "expect": true},

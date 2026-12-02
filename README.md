@@ -41,7 +41,7 @@ permission of its own. Updating to 0.12.6 or later removes both.
 
 </details>
 
-**Supported agents:** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode (and your own custom agents).
+**Supported agents:** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode · Grok (and your own custom agents).
 
 ### Install with your AI agent
 
@@ -155,7 +155,7 @@ Bulchimbeon stays awake **only while an agent is working** and hands the Mac bac
 
 | Feature | What it does |
 |---------|--------------|
-| 🤖 Agent watch | Detects Claude Code, Codex, Gemini CLI, Cursor Agent, Copilot CLI, Aider, OpenCode (plus your own). **Only counts agents that are actually working**, not sessions that are merely open. Clocks in when one starts working and hands over 5 minutes (adjustable) after everything goes quiet |
+| 🤖 Agent watch | Detects Claude Code, Codex, Gemini CLI, Cursor Agent, Copilot CLI, Aider, OpenCode, Grok (plus your own). **Only counts agents that are actually working**, not sessions that are merely open. Clocks in when one starts working and hands over 5 minutes (adjustable) after everything goes quiet |
 | 🪖 Timed watch | 30 min / 1 h / 2 h / 4 h / indefinitely |
 | Watch modes | Keep display on (`caffeinate -d`) · Display may sleep, Mac stays awake (`caffeinate -i`) · **Stay awake with the lid closed** (admin) — all three sit right in the menu, one click to switch |
 | 🥽 Night vision (experimental) | Off by default. In lid-closed mode, keeps a 1920×1080 virtual screen so windows stay alive and screenshots work with the lid shut, and the soldier wears night-vision goggles. **Experimental: uses a private macOS feature (`CGVirtualDisplay`), may stop working on a future macOS; turn it off any time** in the menu or with `defaults write io.github.s3onghyun.bulchimbeon nightVision -bool false`. Capturing still needs Screen Recording permission for the app that takes the screenshot |
@@ -266,8 +266,9 @@ install path or script path. Never by substring (Claude Code hooks run `node -e 
 | npm global install | `node /opt/homebrew/bin/claude` | script name |
 | npx / package path | `node .../@anthropic-ai/claude-code/cli.js` | package path |
 | bun / deno | `bun .../@google/gemini-cli/...` | package path |
+| Grok | executable `~/.grok/bin/grok-1.0.98` (named `grok-<version>`), `argv[0]` is `grok` | `argv[0]` = `grok`, or the install path |
 
-Supported: Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode
+Supported: Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode · Grok
 
 **Only while working.** People keep several Claude Code sessions open, so counting open sessions would never let the
 Mac sleep. An agent counts as working when it shows its own recent activity:
