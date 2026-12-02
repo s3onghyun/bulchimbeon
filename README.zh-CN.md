@@ -40,7 +40,7 @@
 
 </details>
 
-**支持的代理：** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode（也可添加自定义代理）。
+**支持的代理：** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode · Grok（也可添加自定义代理）。
 
 ### 用 AI 代理安装
 
@@ -136,7 +136,7 @@ Bulchimbeon **只在代理干活时**保持唤醒，干完了自动换岗。
 
 | 功能 | 说明 |
 |------|------|
-| 🤖 代理站岗 | 识别 Claude Code、Codex、Gemini CLI、Cursor Agent、Copilot CLI、Aider、OpenCode（可自定义添加）。**只统计正在工作的代理，不统计仅仅开着的会话**，安静几分钟后自动换岗 |
+| 🤖 代理站岗 | 识别 Claude Code、Codex、Gemini CLI、Cursor Agent、Copilot CLI、Aider、OpenCode、Grok（可自定义添加）。**只统计正在工作的代理，不统计仅仅开着的会话**，安静几分钟后自动换岗 |
 | 🪖 定时站岗 | 30 分钟 / 1 小时 / 2 小时 / 4 小时 / 无限期 |
 | 站岗方式 | 屏幕常亮（`caffeinate -d`）· 屏幕可熄灭但 Mac 保持唤醒（`caffeinate -i`）· **合盖也保持唤醒**（需管理员权限）— 三种都直接列在菜单里，点一下即可切换 |
 | 🥽 夜视仪（实验性） | 默认关闭。合盖站岗时保留一块 1920×1080 虚拟屏幕，合盖后窗口仍在、可以截屏，小士兵会戴上夜视仪。**实验性功能：使用 macOS 非公开功能（`CGVirtualDisplay`），未来的 macOS 可能失效，随时可在菜单或用 `defaults write io.github.s3onghyun.bulchimbeon nightVision -bool false` 关闭**。截屏一方的应用仍需屏幕录制权限 |

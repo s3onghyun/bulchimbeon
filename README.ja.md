@@ -41,7 +41,7 @@
 
 </details>
 
-**対応エージェント:** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode（独自のカスタムエージェントも可）。
+**対応エージェント:** Claude Code · Codex · Gemini CLI · Cursor Agent · Copilot CLI · Aider · OpenCode · Grok（独自のカスタムエージェントも可）。
 
 ### AI エージェントでインストール
 
@@ -138,7 +138,7 @@ Bulchimbeon は**エージェントが作業している間だけ**起きてい�
 
 | 機能 | 内容 |
 |------|------|
-| 🤖 エージェント勤務 | Claude Code・Codex・Gemini CLI・Cursor Agent・Copilot CLI・Aider・OpenCode を検出（独自追加も可）。**開いているだけのセッションは数えず、作業中のときだけ**勤務し、静かになって数分後に交代 |
+| 🤖 エージェント勤務 | Claude Code・Codex・Gemini CLI・Cursor Agent・Copilot CLI・Aider・OpenCode・Grok を検出（独自追加も可）。**開いているだけのセッションは数えず、作業中のときだけ**勤務し、静かになって数分後に交代 |
 | 🪖 時間勤務 | 30 分 / 1 時間 / 2 時間 / 4 時間 / 無期限 |
 | 勤務形態 | 画面も点けたまま（`caffeinate -d`）・画面は消えても Mac は起きたまま（`caffeinate -i`）・**蓋を閉じても起きたまま**（管理者権限）— 3 つともメニューに直接並び、ワンクリックで切り替え |
 | 🥽 暗視ゴーグル（実験的） | 既定はオフ。蓋閉じ勤務中に 1920×1080 の仮想画面を置き、蓋を閉じてもウィンドウが生きたままスクリーンショットが撮れる。二等兵は暗視ゴーグルを着ける。**実験的機能: macOS の非公開機能（`CGVirtualDisplay`）を使うため将来の macOS で動かなくなる可能性あり、メニューか `defaults write io.github.s3onghyun.bulchimbeon nightVision -bool false` でいつでもオフにできる**。撮影する側のアプリには画面収録の許可が別に必要 |

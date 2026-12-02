@@ -69,6 +69,11 @@ public enum AgentCatalog {
                   binaryNames: ["aider"], pathMarkers: [], packageMarkers: []),
         AgentKind(id: "opencode", displayName: "OpenCode",
                   binaryNames: ["opencode"], pathMarkers: [], packageMarkers: ["opencode-ai"]),
+        // 네이티브 설치: 실행 파일 이름은 grok-<version>, argv[0] 은 grok (심볼릭 링크).
+        AgentKind(id: "grok", displayName: "Grok",
+                  binaryNames: ["grok"],
+                  pathMarkers: ["/.grok/bin/grok-"],
+                  packageMarkers: []),
     ]
 
     private static let scriptRunners: Set<String> = ["node", "bun", "deno"]
