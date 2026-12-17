@@ -1,28 +1,6 @@
 import AppKit
 import BulchimbeonCore
 
-/// wake·화면 구성 구독. `stop()` 과 deinit 이 같은 해제를 쓴다.
-private final class WakeObservers {
-    private var tokens: [(NotificationCenter, NSObjectProtocol)] = []
-
-    func add(_ center: NotificationCenter, name: Notification.Name, body: @escaping @MainActor () -> Void) {
-        let token = center.addObserver(forName: name, object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated(body)
-        }
-        tokens.append((center, token))
-    }
-
-    func removeAll() {
-        let pending = tokens
-        tokens.removeAll()
-        for (center, token) in pending {
-            center.removeObserver(token)
-        }
-    }
-
-    deinit { removeAll() }
-}
-
 /// 순찰 모드: 메뉴바 바로 아래, 화면 맨 위를 이등병이 돌아다니는 투명 오버레이.
 /// 클릭은 모두 통과하고, 마우스가 다가오면 반투명해져 비켜준다 (마우스 위치는 보일 때만 0.5초마다 확인).
 ///
@@ -58,8 +36,6 @@ final class PatrolController: ObservableObject {
     private var placed = false
     /// 거리 0 걸음이 끝나면 제자리에 서 있다가, 다음 상태 틱이나 wake 에서 다시 걷는다.
     private var holdingIdle = false
-    private var motionStartedAt: TimeInterval?
-    private let wakeObservers = WakeObservers()
 
     private let margin: CGFloat = 24
 
@@ -72,14 +48,13 @@ final class PatrolController: ObservableObject {
     }
 
     func start() {
-        wakeObservers.removeAll()
         // 잠에서 깨거나 화면 구성이 바뀌면 bounds 를 다시 읽는다. 깊은 절전은 screen-parameter 만으로는 늦거나 빠진다.
-        wakeObservers.add(NSWorkspace.shared.notificationCenter, name: NSWorkspace.didWakeNotification) {
-            PatrolController.shared.recoverAfterDisplayChange()
-        }
-        wakeObservers.add(NotificationCenter.default, name: NSApplication.didChangeScreenParametersNotification) {
-            PatrolController.shared.recoverAfterDisplayChange()
-        }
+        NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { _ in MainActor.assumeIsolated { PatrolController.shared.recoverAfterDisplayChange() } }
+        NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+        ) { _ in MainActor.assumeIsolated { PatrolController.shared.recoverAfterDisplayChange() } }
 
         // 포즈·말풍선·표시 여부만 1초에 한 번 확인 (애니메이션은 화면 합성기가 돌린다)
         let timer = Timer(timeInterval: 1, repeats: true) { _ in
@@ -91,19 +66,6 @@ final class PatrolController: ObservableObject {
 
         stateTick()
     }
-
-    /// 구독과 타이머를 끊는다. deinit 도 같은 관찰자 해제를 탄다.
-    func stop() {
-        wakeObservers.removeAll()
-        stateTimer?.invalidate()
-        stateTimer = nil
-        legTimer?.invalidate()
-        legTimer = nil
-        mouseTimer?.invalidate()
-        mouseTimer = nil
-    }
-
-    deinit { wakeObservers.removeAll() }
 
     // MARK: - 창
 
@@ -223,7 +185,6 @@ final class PatrolController: ObservableObject {
         facingRight = target > x
         let frames = gait.walkFrames(theme: view.theme).map { facingRight ? $0 : $0.mirrored() }
         view.walk(from: x, to: target, duration: duration, frames: frames, interval: gait.stepInterval)
-        motionStartedAt = ProcessInfo.processInfo.systemUptime
         schedule(after: duration) { $0.arrived() }
     }
 
@@ -232,7 +193,6 @@ final class PatrolController: ObservableObject {
         holdingIdle = true
         legTimer?.invalidate()
         legTimer = nil
-        motionStartedAt = nil
         let pose = currentPose ?? .standby
         view.stand(at: x.isFinite ? x : margin, frames: Sprites.frames(pose, theme: view.theme), interval: 0.5)
     }
@@ -242,7 +202,6 @@ final class PatrolController: ObservableObject {
         holdingIdle = false
         let frames = gait.lookFrames(theme: view.theme)
         view.stand(at: view.currentX, frames: frames, interval: PatrolGait.lookInterval)
-        motionStartedAt = ProcessInfo.processInfo.systemUptime
         schedule(after: PatrolGait.lookInterval * Double(frames.count)) { $0.restartMotion() }
     }
 
@@ -266,12 +225,6 @@ final class PatrolController: ObservableObject {
         if let gait = PatrolGait(pose) {
             if abs(view.currentX - (facingRight ? maxX : margin)) <= 1 { facingRight.toggle() }
             if !gait.lookFrames(theme: view.theme).isEmpty { look(gait); return }
-        }
-        // 걸음이 바로 끝났으면 다시 걷지 않는다. 화면이 살아나면 다음 상태 틱이 잇는다.
-        if let started = motionStartedAt,
-           !PatrolMotion.completionMayRestart(elapsed: ProcessInfo.processInfo.systemUptime - started) {
-            holdIdle(at: view.currentX)
-            return
         }
         restartMotion()
     }
@@ -341,12 +294,6 @@ final class PatrolView: NSView {
     }
 
     func walk(from x: CGFloat, to target: CGFloat, duration: TimeInterval, frames: [PixelSprite], interval: TimeInterval) {
-        let distance = abs(target - x)
-        // 거리·시간이 0이면 이동 애니메이션을 넣지 않는다. duration 0 은 완료가 즉시 뜬다.
-        if !x.isFinite || !target.isFinite || !duration.isFinite || distance < 1 || duration < 0.05 {
-            stand(at: x.isFinite ? x : soldier.position.x, frames: frames, interval: interval)
-            return
-        }
         CATransaction.begin(); CATransaction.setDisableActions(true)
         soldier.removeAnimation(forKey: "move")
         soldier.position = CGPoint(x: target, y: 0) // 최종 값

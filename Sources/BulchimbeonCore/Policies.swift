@@ -405,8 +405,6 @@ public enum PatrolMotion: Equatable, Sendable {
 
     /// 이보다 짧은 이동은 제자리와 같다 (끝 도착으로 보던 1pt).
     public static let minimumDistance: Double = 1
-    /// 이보다 빨리 끝난 걸음의 완료 처리는 다음 걸음을 시작하지 않는다.
-    public static let minimumRestartGap: Double = 0.2
 
     /// 화면 폭이 sprite 와 여백을 빼고도 한 걸음은 남아 있는지.
     public static func trackIsWalkable(margin: Double, maxX: Double) -> Bool {
@@ -421,10 +419,5 @@ public enum PatrolMotion: Equatable, Sendable {
         let duration = distance / speed
         guard duration.isFinite, duration > 0 else { return .idle }
         return .walk(duration: max(0.1, duration))
-    }
-
-    /// 직전 걸음을 시작한 뒤 `elapsed` 초 만에 완료가 돌면 다시 걷지 않는다.
-    public static func completionMayRestart(elapsed: Double) -> Bool {
-        elapsed.isFinite && elapsed >= minimumRestartGap
     }
 }

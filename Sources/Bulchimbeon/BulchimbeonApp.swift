@@ -128,10 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        MainActor.assumeIsolated {
-            PatrolController.shared.stop()
-            DutyController.shared.shutdown()
-        }
+        MainActor.assumeIsolated { DutyController.shared.shutdown() }
     }
 }
 

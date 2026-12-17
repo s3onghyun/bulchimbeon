@@ -301,11 +301,6 @@ import Testing
         }
         #expect(walks == 0, "거리 0 은 완료가 다시 걸어도 한 번도 걷지 않는다")
 
-        #expect(!PatrolMotion.completionMayRestart(elapsed: 0))
-        #expect(!PatrolMotion.completionMayRestart(elapsed: 0.1))
-        #expect(!PatrolMotion.completionMayRestart(elapsed: .nan))
-        #expect(PatrolMotion.completionMayRestart(elapsed: PatrolMotion.minimumRestartGap))
-
         let across = PatrolMotion.decide(from: 24, to: 1400, speed: PatrolGait.march.speed)
         #expect(across == .walk(duration: (1400 - 24) / PatrolGait.march.speed))
         let prowl = PatrolMotion.decide(from: 100, to: PatrolGait.prowl.target(from: 100, toward: 1000), speed: PatrolGait.prowl.speed)
