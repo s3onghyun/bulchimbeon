@@ -403,7 +403,7 @@ public enum PatrolMotion: Equatable, Sendable {
     case walk(duration: Double)
     case idle
 
-    /// 이보다 짧은 이동은 제자리와 같다 (끝 도착으로 보던 1pt).
+    /// 이 거리 이하의 이동은 제자리와 같다 (끝 도착으로 보던 1pt).
     public static let minimumDistance: Double = 1
 
     /// 화면 폭이 sprite 와 여백을 빼고도 한 걸음은 남아 있는지.
