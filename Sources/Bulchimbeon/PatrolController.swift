@@ -34,6 +34,8 @@ final class PatrolController: ObservableObject {
     private var currentPose: Sprites.Pose?
     private var facingRight = false
     private var placed = false
+    /// 거리 0 걸음이 끝나면 제자리에 서 있다가, 다음 상태 틱이나 wake 에서 다시 걷는다.
+    private var holdingIdle = false
 
     private let margin: CGFloat = 24
 
@@ -46,9 +48,13 @@ final class PatrolController: ObservableObject {
     }
 
     func start() {
+        // 잠에서 깨거나 화면 구성이 바뀌면 bounds 를 다시 읽는다. 깊은 절전은 screen-parameter 만으로는 늦거나 빠진다.
+        NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { _ in MainActor.assumeIsolated { PatrolController.shared.recoverAfterDisplayChange() } }
         NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
-        ) { _ in MainActor.assumeIsolated { PatrolController.shared.layoutWindow(); PatrolController.shared.restartMotion() } }
+        ) { _ in MainActor.assumeIsolated { PatrolController.shared.recoverAfterDisplayChange() } }
 
         // 포즈·말풍선·표시 여부만 1초에 한 번 확인 (애니메이션은 화면 합성기가 돌린다)
         let timer = Timer(timeInterval: 1, repeats: true) { _ in
@@ -117,8 +123,17 @@ final class PatrolController: ObservableObject {
         if pose != currentPose {
             currentPose = pose
             restartMotion()
+        } else if holdingIdle {
+            layoutWindow()
+            restartMotion()
         }
         view.setSpeech(duty.currentSpeech)
+    }
+
+    /// 깨어남·화면 구성 변경: 화면 좌표를 다시 읽고 걸음을 잇는다.
+    private func recoverAfterDisplayChange() {
+        layoutWindow()
+        restartMotion()
     }
 
     // MARK: - 움직임 (화면 합성기에 위임)
@@ -127,26 +142,61 @@ final class PatrolController: ObservableObject {
         guard panel?.isVisible == true, let pose = currentPose else { return }
         legTimer?.invalidate()
         let x = min(max(view.currentX, margin), maxX)
+        guard PatrolMotion.trackIsWalkable(margin: Double(margin), maxX: Double(maxX)) else {
+            holdIdle(at: margin)
+            return
+        }
         if let gait = PatrolGait(pose) {
-            let end = facingRight ? maxX : margin
-            walk(from: x, to: CGFloat(gait.target(from: Double(x), toward: Double(end))), gait: gait)
+            let ahead = aim(from: x, gait: gait)
+            if PatrolMotion.decide(from: Double(x), to: Double(ahead), speed: gait.speed) == .idle {
+                // 보고 있는 끝은 이미 도착. 반대가 막혀 있으면 제자리. 공회전으로 돌지 않는다.
+                facingRight.toggle()
+                let back = aim(from: x, gait: gait)
+                guard PatrolMotion.decide(from: Double(x), to: Double(back), speed: gait.speed) != .idle else {
+                    facingRight.toggle()
+                    holdIdle(at: x)
+                    return
+                }
+                walk(from: x, to: back, gait: gait)
+            } else {
+                walk(from: x, to: ahead, gait: gait)
+            }
         } else if pose == .standby && abs(x - cornerX) > 1 {
             walk(from: x, to: cornerX, gait: .march) // 대기 위치(오른쪽 구석)로 걸어간 뒤 두리번
         } else {
+            holdingIdle = false
             view.stand(at: x, frames: Sprites.frames(pose, theme: view.theme), interval: 0.5)
         }
     }
 
+    private func aim(from x: CGFloat, gait: PatrolGait) -> CGFloat {
+        CGFloat(gait.target(from: Double(x), toward: Double(facingRight ? maxX : margin)))
+    }
+
     private func walk(from x: CGFloat, to target: CGFloat, gait: PatrolGait) {
-        if abs(target - x) > 1 { facingRight = target > x }
+        guard case .walk(let duration) = PatrolMotion.decide(from: Double(x), to: Double(target), speed: gait.speed) else {
+            holdIdle(at: x)
+            return
+        }
+        holdingIdle = false
+        facingRight = target > x
         let frames = gait.walkFrames(theme: view.theme).map { facingRight ? $0 : $0.mirrored() }
-        let duration = max(0.1, abs(target - x) / CGFloat(gait.speed))
         view.walk(from: x, to: target, duration: duration, frames: frames, interval: gait.stepInterval)
         schedule(after: duration) { $0.arrived() }
     }
 
+    /// 걸을 곳이 없다. 완료 타이머를 걸지 않고 다음 상태 틱까지 선다.
+    private func holdIdle(at x: CGFloat) {
+        holdingIdle = true
+        legTimer?.invalidate()
+        legTimer = nil
+        let pose = currentPose ?? .standby
+        view.stand(at: x.isFinite ? x : margin, frames: Sprites.frames(pose, theme: view.theme), interval: 0.5)
+    }
+
     /// 야투경: 멈춰서 좌우를 살핀 뒤 다시 걷는다
     private func look(_ gait: PatrolGait) {
+        holdingIdle = false
         let frames = gait.lookFrames(theme: view.theme)
         view.stand(at: view.currentX, frames: frames, interval: PatrolGait.lookInterval)
         schedule(after: PatrolGait.lookInterval * Double(frames.count)) { $0.restartMotion() }
