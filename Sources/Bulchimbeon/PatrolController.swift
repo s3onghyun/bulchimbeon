@@ -132,10 +132,7 @@ final class PatrolController: ObservableObject {
 
     /// 깨어남·화면 구성 변경: 화면 좌표를 다시 읽고 걸음을 잇는다.
     private func recoverAfterDisplayChange() {
-        guard enabled else { return }
-        if panel == nil { refreshVisibility() }
         layoutWindow()
-        guard panel?.isVisible == true else { return }
         restartMotion()
     }
 
