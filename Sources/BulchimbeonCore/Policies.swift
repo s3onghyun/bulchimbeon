@@ -396,3 +396,35 @@ public enum PatrolGait: Equatable, Sendable {
         return [eyes, eyes, eyes.mirrored(), eyes.mirrored(), glint, eyes]
     }
 }
+
+/// 한 걸음을 시작해도 되는지. 거리나 시간이 없거나 시작과 끝이 같으면
+/// 완료 처리가 바로 다음 걸음을 부르는 공회전이 되므로 제자리(idle)로 둔다.
+public enum PatrolMotion: Equatable, Sendable {
+    case walk(duration: Double)
+    case idle
+
+    /// 이보다 짧은 이동은 제자리와 같다 (끝 도착으로 보던 1pt).
+    public static let minimumDistance: Double = 1
+    /// 이보다 빨리 끝난 걸음의 완료 처리는 다음 걸음을 시작하지 않는다.
+    public static let minimumRestartGap: Double = 0.2
+
+    /// 화면 폭이 sprite 와 여백을 빼고도 한 걸음은 남아 있는지.
+    public static func trackIsWalkable(margin: Double, maxX: Double) -> Bool {
+        margin.isFinite && maxX.isFinite && maxX - margin > minimumDistance
+    }
+
+    /// `speed` 는 pt/s. 걸을 수 있으면 지속 시간(초, 0.1 이상). 아니면 `.idle` (완료를 예약하지 않는다).
+    public static func decide(from x: Double, to target: Double, speed: Double) -> PatrolMotion {
+        guard x.isFinite, target.isFinite, speed.isFinite, speed > 0 else { return .idle }
+        let distance = abs(target - x)
+        guard distance > minimumDistance else { return .idle }
+        let duration = distance / speed
+        guard duration.isFinite, duration > 0 else { return .idle }
+        return .walk(duration: max(0.1, duration))
+    }
+
+    /// 직전 걸음을 시작한 뒤 `elapsed` 초 만에 완료가 돌면 다시 걷지 않는다.
+    public static func completionMayRestart(elapsed: Double) -> Bool {
+        elapsed.isFinite && elapsed >= minimumRestartGap
+    }
+}

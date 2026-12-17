@@ -280,6 +280,39 @@ import Testing
         }
     }
 
+    /// 깨어난 뒤 화면 폭이 없어지면 from==to 걸음이 완료 즉시 restart 로 공회전했다.
+    @Test func degenerateWalkStaysIdleInsteadOfRestarting() {
+        #expect(PatrolMotion.decide(from: 24, to: 24, speed: 45) == .idle)
+        #expect(PatrolMotion.decide(from: 24, to: 24.4, speed: 45) == .idle, "1pt 이하는 제자리")
+        #expect(PatrolMotion.decide(from: 0, to: 100, speed: 0) == .idle)
+        #expect(PatrolMotion.decide(from: 0, to: 100, speed: .infinity) == .idle, "지속 시간 0")
+        #expect(PatrolMotion.decide(from: .nan, to: 40, speed: 45) == .idle)
+        #expect(PatrolMotion.decide(from: 10, to: .nan, speed: 30) == .idle)
+        #expect(!PatrolMotion.trackIsWalkable(margin: 24, maxX: 24))
+        #expect(!PatrolMotion.trackIsWalkable(margin: 24, maxX: -56), "폭 0 인 패널")
+        #expect(PatrolMotion.trackIsWalkable(margin: 24, maxX: 1400))
+
+        var walks = 0
+        let stuck = 24.0
+        for _ in 0..<20 {
+            if case .walk = PatrolMotion.decide(from: stuck, to: stuck, speed: PatrolGait.march.speed) {
+                walks += 1
+            }
+        }
+        #expect(walks == 0, "거리 0 은 완료가 다시 걸어도 한 번도 걷지 않는다")
+
+        #expect(!PatrolMotion.completionMayRestart(elapsed: 0))
+        #expect(!PatrolMotion.completionMayRestart(elapsed: 0.1))
+        #expect(!PatrolMotion.completionMayRestart(elapsed: .nan))
+        #expect(PatrolMotion.completionMayRestart(elapsed: PatrolMotion.minimumRestartGap))
+
+        let across = PatrolMotion.decide(from: 24, to: 1400, speed: PatrolGait.march.speed)
+        #expect(across == .walk(duration: (1400 - 24) / PatrolGait.march.speed))
+        let prowl = PatrolMotion.decide(from: 100, to: PatrolGait.prowl.target(from: 100, toward: 1000), speed: PatrolGait.prowl.speed)
+        #expect(prowl == .walk(duration: 240 / PatrolGait.prowl.speed))
+        #expect(PatrolMotion.decide(from: 0, to: 2, speed: 45) == .walk(duration: 0.1), "짧은 실제 걸음은 0초로 줄이지 않는다")
+    }
+
     @Test func lidModeRoundTrip() {
         var engine = DutyEngine(mode: .lid, now: t0)
         #expect(engine.startTimed(seconds: nil, label: "무기한", now: t0).last == .enableLid)
